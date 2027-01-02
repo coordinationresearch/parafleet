@@ -276,4 +276,30 @@ describe("ImagePreviewOverlay", () => {
 		expect(document.activeElement).toBe(opener);
 		opener.remove();
 	});
+
+	test.each([
+		true,
+		false,
+	])("Escape leaves a focus ring on the picture only when a key opened it (%p)", (openedByKeyboard) => {
+		const opener = document.createElement("button");
+		document.body.appendChild(opener);
+		opener.focus();
+		Object.defineProperty(opener, "matches", {
+			value: (selector: string) =>
+				selector === ":focus-visible" && openedByKeyboard,
+		});
+		const view = renderOverlay();
+		const focus = spyOn(opener, "focus");
+		view.rerender(
+			<ImagePreviewOverlay
+				filename="shot.png"
+				onClose={mock(() => {})}
+				onDownload={mock(async () => {})}
+				open={false}
+				src={SRC}
+			/>,
+		);
+		expect(focus).toHaveBeenCalledWith({ focusVisible: openedByKeyboard });
+		opener.remove();
+	});
 });

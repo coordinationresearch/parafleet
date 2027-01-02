@@ -35,6 +35,27 @@ See the [backoff notes](https://docs.paradev.com/relay/backoff) for the numbers.
 - Report the attempt count to PostHog.
 - Remove the legacy path after the next stable release.`;
 
+const STATES = `**Both are live. ** The website is still on the old version.
+
+> [!FAILED]
+> **The website deploy stopped.** Its key expired, so the old version is still up. I'm renewing it now.
+
+- 📱 **Phone app:** installed, and the sidebar works on both phones, with the longer list the user asked for under it.
+- 💻 **Mac app:** passed its tests.
+- 🔍 **Search:** slower on a long list.
+- No emoji, so this one keeps its dot.
+
+> [!RISK]
+> **Search takes about 2 seconds.** It reads every message now.
+
+> [!DONE]
+> **The sidebar is on both iPhones.**
+
+> [!NOTE]
+> Your other Macs get it at their next sync.
+
+> A plain quote stays a quote.`;
+
 const TEST_RESULTS = `Three suites ran on this branch:
 
 | Suite | Tests | Duration | Result |
@@ -122,6 +143,34 @@ export const AgentReply: Story = {
 		await expect(getComputedStyle(checkboxes[0] as Element).colorScheme).toBe(
 			dark ? "dark" : "normal",
 		);
+	},
+};
+
+/** Fleet: each box has its state's color, and an emoji takes its row's dot. */
+export const StatesAndEmojiRows: Story = {
+	args: { children: STATES, complete: true },
+	play: async ({ canvas, canvasElement }) => {
+		await expect(
+			[...canvasElement.querySelectorAll("[data-callout]")].map((box) =>
+				box.getAttribute("data-callout"),
+			),
+		).toEqual(["failed", "risk", "done", "note"]);
+		await expect(canvasElement.textContent).not.toMatch(/\*\*|\[!/);
+		const marker = (words: string) =>
+			getComputedStyle(canvas.getByText(words).closest("li") as HTMLElement)
+				.listStyleType;
+		await expect(marker("Mac app:")).toBe("none");
+		await expect(marker("No emoji, so this one keeps its dot.")).toBe("disc");
+		// A wrapped line starts under the row's first word, whatever the emoji's width.
+		const label = canvas.getByText("Phone app:");
+		const row = label.closest("li") as HTMLElement;
+		const words = document.createRange();
+		words.selectNodeContents(row.lastChild as Text);
+		const lines = [...words.getClientRects()];
+		await expect(lines.length).toBeGreaterThan(1);
+		await expect(
+			Math.abs((lines.at(-1)?.left ?? 0) - label.getBoundingClientRect().left),
+		).toBeLessThan(1);
 	},
 };
 

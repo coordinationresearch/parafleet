@@ -1,3 +1,4 @@
+import type { UserContent } from "@superset/chat/protocol";
 import type { ChatRuntime } from "@superset/chat-runtime";
 import { promptChatSession } from "../chat-v3/promptChatSession";
 import {
@@ -11,10 +12,13 @@ type TerminalAgentMessage = Parameters<typeof sendAgentMessage>[0];
 
 export async function sendToAgent({
 	chatRuntime,
+	chatContent,
 	...input
 }: Omit<TerminalAgentMessage, "terminalAgentStore"> & {
 	terminalAgentStore: Pick<TerminalAgentStore, "get" | "getChat">;
 	chatRuntime: () => ChatRuntime | undefined;
+	/** Fleet: the message as a chat session keeps it, when that says who sent it. */
+	chatContent?: UserContent[];
 }): Promise<{ success: true } | TerminalSessionError> {
 	const chat = input.terminalAgentStore.getChat(input.terminalId);
 	const chatSessionId = chat?.chatSessionId;
@@ -50,6 +54,7 @@ export async function sendToAgent({
 			runtime,
 			chatSessionId,
 			text: input.text,
+			content: chatContent,
 			acquireDelivery:
 				input.acquireDelivery ?? (async () => ({ isValid: () => true })),
 			signal: input.signal ?? new AbortController().signal,

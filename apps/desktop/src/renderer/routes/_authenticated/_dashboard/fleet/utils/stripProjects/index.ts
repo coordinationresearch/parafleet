@@ -1,0 +1,1 @@
+export { stripProjects } from "./stripProjects";

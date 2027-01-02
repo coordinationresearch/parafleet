@@ -1,16 +1,19 @@
 import { randomUUID } from "node:crypto";
+import type { UserContent } from "@superset/chat/protocol";
 import type { ChatRuntime } from "@superset/chat-runtime";
 
 export async function promptChatSession({
 	runtime,
 	chatSessionId,
 	text,
+	content = [{ type: "text", text }],
 	acquireDelivery,
 	signal,
 }: {
 	runtime: ChatRuntime;
 	chatSessionId: string;
 	text: string;
+	content?: UserContent[];
 	acquireDelivery: () => Promise<{ isValid: () => boolean } | null>;
 	signal: AbortSignal;
 }): Promise<void> {
@@ -28,6 +31,6 @@ export async function promptChatSession({
 		commandId: randomUUID(),
 		sessionId: chatSessionId,
 		clientId: randomUUID(),
-		content: [{ type: "text", text }],
+		content,
 	});
 }

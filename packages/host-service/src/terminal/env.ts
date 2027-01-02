@@ -22,6 +22,7 @@ import fs from "node:fs";
 import os from "node:os";
 import { resolveAppHomeDir } from "@superset/agent-setup";
 import { TERMINAL_IDENTITY_ENV_KEYS } from "@superset/shared/constants";
+import { SENT_BY_SSH_ENV } from "@superset/shared/fleet-sent-by";
 import { addPublicEnvAliases } from "@superset/shared/public-env";
 import { getManagedEnv } from "../runtime/sandbox-managed-env/sandbox-managed-env.ts";
 import {
@@ -292,6 +293,7 @@ export function buildV2TerminalEnv(
 		env.SUPERSET_ORGANIZATION_ID = organizationId;
 	}
 	env.SUPERSET_WORKSPACE_ID = workspaceId;
+	env[SENT_BY_SSH_ENV] = workspaceId;
 	// In a cloud workspace, say so and say which: `superset` here authenticates
 	// as the workspace rather than a person, and an agent asked to reach its
 	// own box needs the id it was provisioned for.

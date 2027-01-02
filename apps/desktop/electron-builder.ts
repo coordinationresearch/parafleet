@@ -90,6 +90,8 @@ const config: Configuration = {
 		"**/resources/sounds/**/*",
 		// Tray icon must be unpacked so Electron Tray can load it
 		"**/resources/tray/**/*",
+		// Fleet: the Dock icon's native module reads its frames from disk.
+		"**/resources/fleet-dock/**/*",
 	],
 
 	// Extra resources placed outside asar archive (accessible via process.resourcesPath).

@@ -6,6 +6,8 @@ import {
 } from "@dnd-kit/core";
 import { type ReactNode, useCallback } from "react";
 import { createPortal } from "react-dom";
+import { FleetDraggedProject } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetDraggedProject";
+import { useFleetSettings } from "renderer/routes/_authenticated/_dashboard/fleet/utils/fleetSettings";
 import { DashboardSidebarProjectSection } from "../../components/DashboardSidebarProjectSection";
 import { SidebarDragOverlay } from "../../components/SidebarDragOverlay";
 import {
@@ -18,6 +20,12 @@ import type {
 	DashboardSidebarProjectChild,
 } from "../../types";
 import { useDashboardSidebarHoverActions } from "../DashboardSidebarHoverProvider";
+
+/** Fleet: folded projects are short, so the default edge scroll ran past several at once. */
+const PROJECT_AUTO_SCROLL = {
+	threshold: { x: 0, y: 0.08 },
+	acceleration: 3,
+};
 
 interface DashboardSidebarDndProviderProps {
 	/** Projects in their current display order. */
@@ -77,6 +85,9 @@ export function DashboardSidebarDndProvider({
 		childDragDisabled: isChildDragDisabled,
 	});
 
+	const isFleetClean =
+		useFleetSettings((state) => state.isClean) && !isSidebarCollapsed;
+
 	// Dragging sweeps the pointer across rows, which would otherwise drive the
 	// hover-card machine (state churn + PR refresh per row crossed, and a card
 	// popping open under the drop point). Hold a hover suppression for the
@@ -129,6 +140,7 @@ export function DashboardSidebarDndProvider({
 				sensors={sensors}
 				collisionDetection={collisionDetection}
 				measuring={measuring}
+				autoScroll={activeItem?.type === "project" ? PROJECT_AUTO_SCROLL : true}
 				onDragStart={handleDragStart}
 				onDragOver={handlers.onDragOver}
 				onDragEnd={handleDragEnd}
@@ -142,7 +154,9 @@ export function DashboardSidebarDndProvider({
 						    comes from window vibrancy, so any opaque bg renders as a
 						    solid slab. Sortable siblings make room, so the row floats
 						    over empty sidebar, not over other rows. */}
-						{activeItem?.type === "project" ? (
+						{activeItem?.type === "project" && isFleetClean ? (
+							<FleetDraggedProject project={activeItem.project} />
+						) : activeItem?.type === "project" ? (
 							// The overlay clone's rows must not register sortables into
 							// the live context (their ids already exist in the sidebar),
 							// so isolate them in an inert nested DndContext.
@@ -151,7 +165,7 @@ export function DashboardSidebarDndProvider({
 									<DashboardSidebarProjectSection
 										project={activeItem.project}
 										isSidebarCollapsed={isSidebarCollapsed}
-										isDraggingProject
+										isDragOverlay
 										workspaceShortcutLabels={workspaceShortcutLabels}
 										onWorkspaceHover={() => {}}
 										onToggleCollapse={() => {}}

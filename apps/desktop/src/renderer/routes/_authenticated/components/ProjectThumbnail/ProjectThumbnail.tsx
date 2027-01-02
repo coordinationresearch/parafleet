@@ -22,6 +22,8 @@ function isHexColor(color: string | null | undefined): color is string {
 	return !!color && /^#[0-9a-fA-F]{6}$/.test(color);
 }
 
+// Fleet: the corners shrink with the icon below 18px. At a fixed 6px a 14px icon
+// in a sidebar row looked like a circle beside its project's rounded square.
 export function ProjectThumbnail({
 	projectName,
 	iconUrl,
@@ -37,7 +39,7 @@ export function ProjectThumbnail({
 		return (
 			<div
 				className={cn(
-					"relative size-6 rounded-sm overflow-hidden flex-shrink-0 bg-muted border",
+					"relative size-6 rounded-[min(var(--radius-sm),33.4%)] overflow-hidden flex-shrink-0 bg-muted border",
 					hasColor ? undefined : "border-foreground/10",
 					className,
 				)}
@@ -56,7 +58,7 @@ export function ProjectThumbnail({
 	return (
 		<div
 			className={cn(
-				"size-6 rounded-sm flex items-center justify-center flex-shrink-0",
+				"size-6 rounded-[min(var(--radius-sm),33.4%)] flex items-center justify-center flex-shrink-0",
 				"text-xs font-medium border",
 				hasColor
 					? undefined

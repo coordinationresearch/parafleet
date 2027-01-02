@@ -3,12 +3,20 @@ import type {
 	DraggableSyntheticListeners,
 } from "@dnd-kit/core";
 import { useMemo } from "react";
+import { LuEye } from "react-icons/lu";
+import { FleetProjectNumber } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetProjectNumber";
+import { FleetProjectSection } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetProjectSection";
+import { FleetProjectStats } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetProjectStats";
+import { FleetStripFade } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetStripFade";
+import { FleetStripProject } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetStripProject";
+import { useHeaderOpenMark } from "renderer/routes/_authenticated/_dashboard/fleet/utils/openMark";
+import { FLEET_HIDDEN } from "renderer/routes/_authenticated/_dashboard/fleet/utils/projectTiers";
+import { fleetProjectRowClass } from "renderer/routes/_authenticated/_dashboard/fleet/utils/sidebarLayout";
 import { DeleteProjectDialog } from "renderer/routes/_authenticated/components/DeleteProjectDialog";
-import { useHidesActiveWorkspace } from "../../hooks/useHidesActiveWorkspace";
+import { ProjectThumbnail } from "renderer/routes/_authenticated/components/ProjectThumbnail";
 import type { DashboardSidebarProject } from "../../types";
 import { getProjectChildrenWorkspaces } from "../../utils/projectChildren";
 import { DashboardSidebarCollapsible } from "../DashboardSidebarCollapsible";
-import { DashboardSidebarCollapsedProjectContent } from "./components/DashboardSidebarCollapsedProjectContent";
 import { DashboardSidebarExpandedProjectContent } from "./components/DashboardSidebarExpandedProjectContent";
 import { DashboardSidebarProjectContextMenu } from "./components/DashboardSidebarProjectContextMenu";
 import { DashboardSidebarProjectRow } from "./components/DashboardSidebarProjectRow";
@@ -18,7 +26,10 @@ import { useDashboardSidebarProjectSectionActions } from "./hooks/useDashboardSi
 interface DashboardSidebarProjectSectionProps {
 	project: DashboardSidebarProject;
 	isSidebarCollapsed?: boolean;
+	/** A project is dragged: this one's rows are out of the way, still mounted. */
 	isDraggingProject?: boolean;
+	/** The copy under the pointer, which is only the header. */
+	isDragOverlay?: boolean;
 	workspaceShortcutLabels: Map<string, string>;
 	onWorkspaceHover: (workspaceId: string) => void | Promise<void>;
 	onToggleCollapse: (projectId: string) => void;
@@ -30,6 +41,7 @@ export function DashboardSidebarProjectSection({
 	project,
 	isSidebarCollapsed = false,
 	isDraggingProject = false,
+	isDragOverlay = false,
 	workspaceShortcutLabels,
 	onWorkspaceHover,
 	onToggleCollapse,
@@ -41,7 +53,7 @@ export function DashboardSidebarProjectSection({
 		[project.children],
 	);
 
-	const hidesActiveWorkspace = useHidesActiveWorkspace(
+	const openMark = useHeaderOpenMark(
 		project.isCollapsed,
 		flattenedCollapsedWorkspaces,
 	);
@@ -77,7 +89,6 @@ export function DashboardSidebarProjectSection({
 	});
 
 	const isCloudRepo = project.kind === "cloud-repo";
-	const totalWorkspaceCount = flattenedCollapsedWorkspaces.length;
 
 	const deleteProjectDialog = canDeleteProject && (
 		<DeleteProjectDialog
@@ -104,12 +115,23 @@ export function DashboardSidebarProjectSection({
 		/>
 	);
 
+	const list = {
+		containerId: project.id,
+		projectId: project.id,
+		workspaceShortcutLabels,
+		onWorkspaceHover,
+		onDeleteSection: deleteSection,
+		onRenameSection: renameSection,
+		onToggleSectionCollapse: toggleSectionCollapsed,
+	};
+
 	if (isSidebarCollapsed) {
 		return (
 			<DashboardSidebarProjectContextMenu
 				projectId={project.id}
 				kind={project.kind}
 				groupId={project.groupId}
+				onNewWorkspace={handleNewWorkspace}
 				onCreateSection={handleNewSection}
 				onImportWorktrees={handleImportWorktrees}
 				onOpenInFinder={handleOpenInFinder}
@@ -118,32 +140,34 @@ export function DashboardSidebarProjectSection({
 				onDelete={canDeleteProject ? openDeleteDialog : null}
 				onRename={startRename}
 			>
-				<div className="mt-1 first:mt-0">
-					<DashboardSidebarCollapsedProjectContent
-						projectId={project.id}
-						projectName={project.name}
-						iconUrl={project.iconUrl}
-						projectColor={project.color}
-						isCollapsed={project.isCollapsed}
-						isActive={hidesActiveWorkspace}
-						totalWorkspaceCount={totalWorkspaceCount}
-						workspaceShortcutLabels={workspaceShortcutLabels}
-						onWorkspaceHover={onWorkspaceHover}
-						onToggleCollapse={() => onToggleCollapse(project.id)}
+				<FleetStripFade project={project}>
+					<FleetStripProject
+						name={project.name}
+						icon={
+							<ProjectThumbnail
+								projectName={project.name}
+								iconUrl={project.iconUrl}
+								color={project.color}
+								className="size-[22px] text-xs"
+							/>
+						}
+						workspaces={flattenedCollapsedWorkspaces}
+						{...list}
 					/>
 					{importWorktreesDialog}
 					{deleteProjectDialog}
-				</div>
+				</FleetStripFade>
 			</DashboardSidebarProjectContextMenu>
 		);
 	}
 
 	return (
-		<div className="mt-1 first:mt-0">
+		<FleetProjectSection project={project}>
 			<DashboardSidebarProjectContextMenu
 				projectId={project.id}
 				kind={project.kind}
 				groupId={project.groupId}
+				onNewWorkspace={handleNewWorkspace}
 				onCreateSection={handleNewSection}
 				onImportWorktrees={handleImportWorktrees}
 				onOpenInFinder={handleOpenInFinder}
@@ -157,7 +181,8 @@ export function DashboardSidebarProjectSection({
 					iconUrl={project.iconUrl}
 					projectColor={project.color}
 					isCollapsed={project.isCollapsed}
-					isActive={hidesActiveWorkspace}
+					isActive={openMark !== undefined}
+					data-fleet-open={openMark}
 					isRenaming={isRenaming}
 					renameValue={renameValue}
 					onRenameValueChange={setRenameValue}
@@ -166,26 +191,37 @@ export function DashboardSidebarProjectSection({
 					onStartRename={isCloudRepo ? undefined : startRename}
 					onToggleCollapse={() => onToggleCollapse(project.id)}
 					onNewWorkspace={handleNewWorkspace}
+					className={fleetProjectRowClass(
+						project.groupId,
+						openMark !== undefined,
+					)}
+					fleetHoverIcon={
+						project.groupId === FLEET_HIDDEN ? (
+							<LuEye className="hidden size-4 text-muted-foreground group-hover:block" />
+						) : undefined
+					}
+					fleetNumber={<FleetProjectNumber id={project.id} />}
+					fleetStats={
+						<FleetProjectStats
+							project={project}
+							onOpenProject={onToggleCollapse}
+							onOpenFolder={toggleSectionCollapsed}
+						/>
+					}
 					{...(dragHandleAttributes ?? {})}
 					{...(dragHandleListeners ?? {})}
 				/>
 			</DashboardSidebarProjectContextMenu>
 
-			<DashboardSidebarCollapsible
-				isCollapsed={isDraggingProject || project.isCollapsed}
-			>
-				<DashboardSidebarExpandedProjectContent
-					containerId={project.id}
-					projectId={project.id}
-					workspaceShortcutLabels={workspaceShortcutLabels}
-					onWorkspaceHover={onWorkspaceHover}
-					onDeleteSection={deleteSection}
-					onRenameSection={renameSection}
-					onToggleSectionCollapse={toggleSectionCollapsed}
-				/>
-			</DashboardSidebarCollapsible>
+			<div hidden={isDraggingProject}>
+				<DashboardSidebarCollapsible
+					isCollapsed={isDragOverlay || project.isCollapsed}
+				>
+					<DashboardSidebarExpandedProjectContent {...list} />
+				</DashboardSidebarCollapsible>
+			</div>
 			{importWorktreesDialog}
 			{deleteProjectDialog}
-		</div>
+		</FleetProjectSection>
 	);
 }

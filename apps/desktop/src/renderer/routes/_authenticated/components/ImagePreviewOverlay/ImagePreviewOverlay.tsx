@@ -80,6 +80,7 @@ export function ImagePreviewOverlay({
 	const copiedTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 	const dialogRef = useRef<HTMLDivElement>(null);
 	const openerRef = useRef<HTMLElement | null>(null);
+	const openedByKeyboard = useRef(false);
 	const focusOnCloseRef = useRef(focusOnClose);
 	focusOnCloseRef.current = focusOnClose;
 
@@ -158,13 +159,16 @@ export function ImagePreviewOverlay({
 			wasOpen.current = true;
 			const active = document.activeElement;
 			openerRef.current = active instanceof HTMLElement ? active : null;
+			openedByKeyboard.current =
+				openerRef.current?.matches(":focus-visible") ?? false;
 			dialogRef.current?.focus();
 			return;
 		}
 		if (!wasOpen.current) return;
 		wasOpen.current = false;
 		const target = focusOnCloseRef.current?.() ?? openerRef.current;
-		if (target?.isConnected) target.focus();
+		if (target?.isConnected)
+			target.focus({ focusVisible: openedByKeyboard.current });
 	}, [open]);
 
 	const trapTab = (event: ReactKeyboardEvent<HTMLDivElement>) => {

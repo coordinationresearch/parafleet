@@ -2,14 +2,19 @@ import { useLingui } from "@lingui/react/macro";
 import {
 	type KeyboardEvent,
 	type MouseEvent,
+	memo,
 	useCallback,
 	useEffect,
+	useLayoutEffect,
 	useMemo,
 	useRef,
 	useState,
 } from "react";
 import { useDevWorkspaceCreator } from "renderer/hooks/useDevWorkspaceCreator";
 import { SaveCheckpointDialog } from "renderer/routes/_authenticated/_dashboard/components/SaveCheckpointDialog";
+import { FleetLeavingRow } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetLeavingRow";
+import { FleetStripIcon } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetStripIcon";
+import { useLeavingNow } from "renderer/routes/_authenticated/_dashboard/fleet/utils/leavingRowsContext";
 import { useWorkspaceMoveDirections } from "renderer/routes/_authenticated/_dashboard/hooks/useWorkspaceMoveDirections";
 import { useOptimisticActions } from "renderer/routes/_authenticated/hooks/useOptimisticActions";
 import { RenameBranchDialog } from "renderer/screens/main/components/WorkspaceSidebar/WorkspaceListItem/components";
@@ -23,7 +28,6 @@ import type {
 	DashboardSidebarWorkspace,
 	DashboardSidebarWorkspaceIndentation,
 } from "../../types";
-import { DashboardSidebarCollapsedWorkspaceButton } from "./components/DashboardSidebarCollapsedWorkspaceButton";
 import { DashboardSidebarExpandedWorkspaceRow } from "./components/DashboardSidebarExpandedWorkspaceRow";
 import {
 	DashboardSidebarWorkspaceBulkContextMenu,
@@ -32,6 +36,7 @@ import {
 import { DashboardSidebarWorkspaceContextMenu } from "./components/DashboardSidebarWorkspaceContextMenu/DashboardSidebarWorkspaceContextMenu";
 import { EnvironmentMenuItems } from "./components/EnvironmentMenuItems";
 import { useDashboardSidebarWorkspaceItemActions } from "./hooks/useDashboardSidebarWorkspaceItemActions";
+import { haveSameRowProps } from "./utils/haveSameRowProps";
 
 interface DashboardSidebarWorkspaceItemProps {
 	workspace: DashboardSidebarWorkspace;
@@ -50,7 +55,7 @@ interface DashboardSidebarWorkspaceItemProps {
 	pinnedContext?: { projectName: string | null; projectIconUrl: string | null };
 }
 
-export function DashboardSidebarWorkspaceItem({
+const WorkspaceItem = memo(function WorkspaceItem({
 	workspace,
 	onHoverCardOpen,
 	shortcutLabel,
@@ -67,7 +72,6 @@ export function DashboardSidebarWorkspaceItem({
 		projectId,
 		accentColor = null,
 		hostType,
-		hostIsOnline,
 		name,
 		branch,
 		pendingTransaction,
@@ -159,27 +163,42 @@ export function DashboardSidebarWorkspaceItem({
 	const {
 		requestOpen: hoverRequestOpen,
 		requestClose: hoverRequestClose,
+		releaseAnchor: hoverReleaseAnchor,
 		syncIfHovered: hoverSyncIfHovered,
 	} = useDashboardSidebarHoverActions();
 	const rowRef = useRef<HTMLDivElement>(null);
 	const hoverEligible = !isPending;
+	// biome-ignore lint/correctness/useExhaustiveDependencies: Fleet: the strip and the wide sidebar draw different elements
+	useLayoutEffect(() => {
+		const row = rowRef.current;
+		return () => {
+			if (row) hoverReleaseAnchor(row);
+		};
+	}, [isCollapsed, hoverReleaseAnchor]);
+	const stripProject = isCollapsed
+		? (pinnedContext?.projectName ?? null)
+		: undefined;
 	const hoverPayload = useMemo(
 		() => ({
 			workspace,
 			onEditBranchClick: isCloudWorkspace ? undefined : setRenameBranchTarget,
+			stripProject,
 		}),
-		[workspace, isCloudWorkspace],
+		[workspace, isCloudWorkspace, stripProject],
 	);
 
 	const handleMouseEnter = useCallback(
 		(event: React.MouseEvent) => {
 			if (!hoverEligible || !rowRef.current) return;
-			hoverRequestOpen(id, rowRef.current, hoverPayload, {
-				x: event.clientX,
-				y: event.clientY,
-			});
+			hoverRequestOpen(
+				id,
+				rowRef.current,
+				hoverPayload,
+				// Fleet: in the strip the next icon's card shows at once.
+				isCollapsed ? undefined : { x: event.clientX, y: event.clientY },
+			);
 		},
-		[hoverEligible, hoverRequestOpen, id, hoverPayload],
+		[hoverEligible, hoverRequestOpen, id, hoverPayload, isCollapsed],
 	);
 	const handleMouseLeave = useCallback(
 		(event: React.MouseEvent) => {
@@ -262,27 +281,26 @@ export function DashboardSidebarWorkspaceItem({
 						style={{ backgroundColor: accentColor }}
 					/>
 				)}
-				<DashboardSidebarCollapsedWorkspaceButton
-					hostType={hostType}
-					workspaceType={workspace.type}
-					hostIsOnline={hostIsOnline}
-					isActive={isActive}
-					workspaceStatus={workspaceStatus}
-					onClick={handleClick}
-					isCreatePending={isPending}
-					pullRequestState={pullRequest?.state ?? null}
-					aria-label={
-						isPending
-							? workspace.type === "session"
-								? t({
-										message: `Creating session: ${name}`,
-									})
-								: t({
-										message: `Creating workspace: ${name}`,
-									})
-							: undefined
-					}
-				/>
+				<FleetLeavingRow workspaceId={id}>
+					<FleetStripIcon
+						workspace={displayWorkspace}
+						project={pinnedContext}
+						isActive={isActive}
+						onClick={handleClick}
+						disabled={isPending}
+						aria-label={
+							isPending
+								? isSessionWorkspace
+									? t({
+											message: `Creating session: ${name}`,
+										})
+									: t({
+											message: `Creating workspace: ${name}`,
+										})
+								: undefined
+						}
+					/>
+				</FleetLeavingRow>
 			</div>
 		);
 
@@ -348,31 +366,34 @@ export function DashboardSidebarWorkspaceItem({
 			onMouseEnter={handleMouseEnter}
 			onMouseLeave={handleMouseLeave}
 		>
-			<DashboardSidebarExpandedWorkspaceRow
-				workspace={displayWorkspace}
-				isActive={isActive}
-				isRenaming={isRenaming}
-				renameValue={renameValue}
-				shortcutLabel={shortcutLabel}
-				pinnedContext={pinnedContext}
-				creatorDevId={creatorDevId}
-				workspaceStatus={workspaceStatus}
-				isInSection={isInSection}
-				indentation={indentation}
-				isBulkSelectable={onSelectionClick != null}
-				isSelected={isSelected}
-				onClick={handleExpandedClick}
-				onMouseDown={handleExpandedMouseDown}
-				onContextMenu={handleExpandedContextMenu}
-				onKeyboardActivate={handleExpandedKeyboardActivate}
-				onWorkspaceChipsClick={handleWorkspaceChipsClick}
-				onDoubleClick={isPending ? undefined : startRename}
-				onRemoveFromSidebarClick={handleRemoveFromSidebar}
-				onCloseWorkspaceClick={() => requestArchive("sidebar")}
-				onRenameValueChange={setRenameValue}
-				onSubmitRename={submitRename}
-				onCancelRename={cancelRename}
-			/>
+			<FleetLeavingRow workspaceId={id}>
+				<DashboardSidebarExpandedWorkspaceRow
+					workspace={displayWorkspace}
+					isActive={isActive}
+					isRenaming={isRenaming}
+					renameValue={renameValue}
+					shortcutLabel={shortcutLabel}
+					pinnedContext={pinnedContext}
+					creatorDevId={creatorDevId}
+					workspaceStatus={workspaceStatus}
+					isUnread={isUnread}
+					isInSection={isInSection}
+					indentation={indentation}
+					isBulkSelectable={onSelectionClick != null}
+					isSelected={isSelected}
+					onClick={handleExpandedClick}
+					onMouseDown={handleExpandedMouseDown}
+					onContextMenu={handleExpandedContextMenu}
+					onKeyboardActivate={handleExpandedKeyboardActivate}
+					onWorkspaceChipsClick={handleWorkspaceChipsClick}
+					onDoubleClick={isPending ? undefined : startRename}
+					onRemoveFromSidebarClick={handleRemoveFromSidebar}
+					onCloseWorkspaceClick={() => requestArchive("sidebar")}
+					onRenameValueChange={setRenameValue}
+					onSubmitRename={submitRename}
+					onCancelRename={cancelRename}
+				/>
+			</FleetLeavingRow>
 		</div>
 	);
 
@@ -432,5 +453,19 @@ export function DashboardSidebarWorkspaceItem({
 				/>
 			)}
 		</>
+	);
+}, haveSameRowProps);
+
+/** Outside the memo: the leaving rows change together, and each row needs only its own. */
+export function DashboardSidebarWorkspaceItem(
+	props: DashboardSidebarWorkspaceItemProps,
+) {
+	// Fleet: a row still in its old place says what is true now.
+	const leaving = useLeavingNow()?.spots.get(props.workspace.id);
+	return (
+		<WorkspaceItem
+			{...props}
+			workspace={leaving?.workspace ?? props.workspace}
+		/>
 	);
 }

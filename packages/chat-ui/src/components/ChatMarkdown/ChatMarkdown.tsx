@@ -16,8 +16,16 @@ import type {
 import { createElement, memo, useMemo } from "react";
 import type { Components, ExtraProps, StreamdownProps } from "streamdown";
 import { defaultRemarkPlugins, Streamdown } from "streamdown";
+import { Callout } from "./components/Callout";
 import { ChatTable } from "./components/ChatTable";
 import { TABLE_CELL_CLASSNAME } from "./constants";
+import { closeSpacedBold } from "./utils/closeSpacedBold";
+import { withEmojiMarker } from "./utils/emojiMarker";
+import {
+	CALLOUT_ALLOWED_TAGS,
+	CALLOUT_TAG,
+	remarkCallouts,
+} from "./utils/remarkCallouts";
 import { separateOrderedLists } from "./utils/separateOrderedLists";
 
 /**
@@ -70,6 +78,34 @@ function Link({
 	);
 }
 
+// A task item wears its checkbox where the marker would be.
+const LIST_ITEM_CLASSNAME =
+	"mb-1 [&.task-list-item]:list-none [&.task-list-item_input]:-ml-5 [&.task-list-item_input]:mr-[7px] [&.task-list-item_input]:accent-foreground [&.task-list-item_input]:dark:scheme-dark";
+// Fleet: an emoji is its row's marker, so it stands where the dot would, and lines that wrap start past it.
+const EMOJI_ITEM_CLASSNAME =
+	"[ul>&]:-ml-5 [ul>&]:list-none [ul>&]:pl-[1.65em] [ul>&]:-indent-[1.65em] [&>*:not(:first-child)]:indent-0 [&_ol]:indent-0 [&_ul]:indent-0";
+
+function ListItem({
+	node: _node,
+	className,
+	children,
+	...rest
+}: RendererProps) {
+	const marked = withEmojiMarker(children);
+	return (
+		<li
+			{...rest}
+			className={cn(
+				LIST_ITEM_CLASSNAME,
+				marked !== null && EMOJI_ITEM_CLASSNAME,
+				ownClassName(className),
+			)}
+		>
+			{marked ?? children}
+		</li>
+	);
+}
+
 function Rule() {
 	return (
 		<div className="py-2">
@@ -99,11 +135,7 @@ export const chatMarkdownComponents = {
 	),
 	ul: styled("ul", "mb-2 list-disc pl-5"),
 	ol: styled("ol", "mb-2 list-decimal pl-5"),
-	// A task item wears its checkbox where the marker would be.
-	li: styled(
-		"li",
-		"mb-1 [&.task-list-item]:list-none [&.task-list-item_input]:-ml-5 [&.task-list-item_input]:mr-[7px] [&.task-list-item_input]:accent-foreground [&.task-list-item_input]:dark:scheme-dark",
-	),
+	li: ListItem,
 	a: Link,
 	inlineCode: styled(
 		"code",
@@ -122,6 +154,7 @@ export const chatMarkdownComponents = {
 	th: styled(TableHead, cn(TABLE_CELL_CLASSNAME, "h-auto min-w-20")),
 	td: styled(TableCell, TABLE_CELL_CLASSNAME),
 	hr: Rule,
+	[CALLOUT_TAG]: Callout,
 } satisfies Components;
 
 // The default placeholder href is blocked by Streamdown's URL filter, which
@@ -163,13 +196,21 @@ export const ChatMarkdown = memo(function ChatMarkdown({
 	// Streamdown tells a code renderer its fence is still open only while
 	// the text is animating; a block that ends inside a fence is exactly that.
 	const fenceOpen = useMemo(() => fenceState(children).open, [children]);
-	const markdown = useMemo(() => separateOrderedLists(children), [children]);
+	const markdown = useMemo(
+		() => closeSpacedBold(separateOrderedLists(children)),
+		[children],
+	);
 	const mergedRemarkPlugins = useMemo(
-		() =>
-			remarkPlugins
-				? [...Object.values(defaultRemarkPlugins), ...remarkPlugins]
-				: undefined,
+		() => [
+			...Object.values(defaultRemarkPlugins),
+			remarkCallouts,
+			...(remarkPlugins ?? []),
+		],
 		[remarkPlugins],
+	);
+	const mergedAllowedTags = useMemo(
+		() => ({ ...CALLOUT_ALLOWED_TAGS, ...allowedTags }),
+		[allowedTags],
 	);
 	return (
 		// The elements carry their own bottom margins, so Streamdown's
@@ -177,7 +218,7 @@ export const ChatMarkdown = memo(function ChatMarkdown({
 		<Streamdown
 			className={cn("space-y-0 break-words", className)}
 			components={merged}
-			allowedTags={allowedTags}
+			allowedTags={mergedAllowedTags}
 			// Without `animated`, Streamdown moves every block update into a
 			// transition, even the no-op one on mount: two extra commits per
 			// block. The animation runs only while `isAnimating`, so none plays.

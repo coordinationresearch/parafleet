@@ -9,16 +9,23 @@ const WORKSPACE_SIDEBAR_STORAGE_KEY = "workspace-sidebar-store";
 
 // Threshold for snapping to collapsed state
 const COLLAPSE_THRESHOLD = 120;
+/** Fleet: dragged past half of the strip, the sidebar goes away. */
+const HIDE_THRESHOLD = COLLAPSED_WORKSPACE_SIDEBAR_WIDTH / 2;
 
 interface WorkspaceSidebarState {
 	width: number;
 	lastExpandedWidth: number;
+	/** Fleet: what collapsing leaves, as the user's last drag had it: a strip of icons, or nothing. */
+	narrowAs: "strip" | "hidden";
 	autoCollapsed: boolean;
 	adjustedThisSession: boolean;
+	/** Fleet: its edge is being dragged, which takes the pointer over the rows. */
+	isResizing: boolean;
 	// Use string[] instead of Set<string> for JSON serialization with Zustand persist
 	collapsedProjectIds: string[];
 
 	setWidth: (width: number) => void;
+	setIsResizing: (isResizing: boolean) => void;
 	toggleProjectCollapsed: (projectId: string) => void;
 	isProjectCollapsed: (projectId: string) => boolean;
 	toggleCollapsed: () => void;
@@ -33,12 +40,18 @@ export const useWorkspaceSidebarStore = create<WorkspaceSidebarState>()(
 			(set, get) => ({
 				width: DEFAULT_WORKSPACE_SIDEBAR_WIDTH,
 				lastExpandedWidth: DEFAULT_WORKSPACE_SIDEBAR_WIDTH,
+				narrowAs: "hidden",
 				autoCollapsed: false,
 				adjustedThisSession: false,
+				isResizing: false,
 				collapsedProjectIds: [],
+
+				setIsResizing: (isResizing) => set({ isResizing }),
 
 				setWidth: (width) => {
 					if (width < COLLAPSE_THRESHOLD) {
+						const narrowAs = width < HIDE_THRESHOLD ? "hidden" : "strip";
+						if (get().narrowAs !== narrowAs) set({ narrowAs });
 						if (get().width === COLLAPSED_WORKSPACE_SIDEBAR_WIDTH) return;
 						set({
 							width: COLLAPSED_WORKSPACE_SIDEBAR_WIDTH,
@@ -144,6 +157,7 @@ export const useWorkspaceSidebarStore = create<WorkspaceSidebarState>()(
 				partialize: (state) => ({
 					width: state.width,
 					lastExpandedWidth: state.lastExpandedWidth,
+					narrowAs: state.narrowAs,
 					autoCollapsed: state.autoCollapsed,
 					collapsedProjectIds: state.collapsedProjectIds,
 				}),

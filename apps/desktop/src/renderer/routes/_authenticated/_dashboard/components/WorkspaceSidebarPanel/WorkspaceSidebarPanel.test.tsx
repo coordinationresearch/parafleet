@@ -6,6 +6,12 @@ import { useWorkspaceSidebarStore } from "renderer/stores/workspace-sidebar-stat
 ).IS_REACT_ACT_ENVIRONMENT = true;
 
 const { act, cleanup, render } = await import("@testing-library/react");
+const { useSidebarStrip } = await import(
+	"renderer/routes/_authenticated/_dashboard/fleet/hooks/useSidebarStrip"
+);
+const { FLEET_STRIP_HANDLE_CLASS } = await import(
+	"renderer/routes/_authenticated/_dashboard/fleet/utils/flatShell"
+);
 const { WorkspaceSidebarPanel } = await import("./WorkspaceSidebarPanel");
 
 const initialInnerWidth = window.innerWidth;
@@ -29,6 +35,7 @@ afterEach(() => {
 	useWorkspaceSidebarStore.setState({
 		width: initialStore.width,
 		lastExpandedWidth: initialStore.lastExpandedWidth,
+		narrowAs: initialStore.narrowAs,
 		autoCollapsed: false,
 		adjustedThisSession: false,
 	});
@@ -119,5 +126,44 @@ describe("WorkspaceSidebarPanel", () => {
 		useWorkspaceSidebarStore.getState().setWidth(0);
 		expect(renderPanel(0)()).toBe("0px");
 		expect(useWorkspaceSidebarStore.getState().isCollapsed()).toBe(true);
+	});
+
+	test("a sliding sidebar narrows to the strip, and slides away as the strip", async () => {
+		function Shell() {
+			const isStrip = useSidebarStrip();
+			return (
+				<WorkspaceSidebarPanel collapsedWidth={0} slides isStrip={isStrip}>
+					<div data-testid="sidebar">{isStrip ? "strip" : "wide"}</div>
+				</WorkspaceSidebarPanel>
+			);
+		}
+		await resizeWindow(1728);
+		const { getByTestId, getByRole } = render(<Shell />);
+		// At its full 20px the handle covers the right of each icon, and a press there drags.
+		const isHandleNarrow = () =>
+			getByRole("separator").parentElement?.className.includes(
+				FLEET_STRIP_HANDLE_CLASS,
+			);
+		const shown = () => {
+			const sidebar = getByTestId("sidebar");
+			return [
+				sidebar.textContent,
+				(sidebar.parentElement as HTMLElement).style.width,
+				sidebar.closest("[data-sidebar-slide]")?.getAttribute("data-mode"),
+			];
+		};
+		const { setWidth, toggleCollapsed } = useWorkspaceSidebarStore.getState();
+		await act(() => setWidth(300));
+		expect(shown()).toEqual(["wide", "300px", "open"]);
+		expect(isHandleNarrow()).toBe(false);
+		await act(() => setWidth(80));
+		expect(shown()).toEqual(["strip", "52px", "open"]);
+		expect(isHandleNarrow()).toBe(true);
+		await act(() => setWidth(0));
+		expect(shown()).toEqual(["strip", "52px", "closed"]);
+		await act(() => toggleCollapsed());
+		expect(shown()).toEqual(["wide", "300px", "open"]);
+		await act(() => toggleCollapsed());
+		expect(shown()).toEqual(["wide", "300px", "closed"]);
 	});
 });

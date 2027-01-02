@@ -1,0 +1,2103 @@
+{
+ "about": "Written by brand/moving-icons/render.mjs in the website repo. Render again rather than edit.",
+ "app": "parafleet",
+ "size": 256,
+ "quality": 70,
+ "clock": {
+  "sun": {
+   "up": [
+    [
+     -18,
+     3.6
+    ],
+    [
+     -12,
+     4.5
+    ],
+    [
+     -6,
+     5.3
+    ],
+    [
+     0,
+     6.2
+    ],
+    [
+     6,
+     7
+    ],
+    [
+     15,
+     8.2
+    ]
+   ],
+   "down": [
+    [
+     15,
+     17.2
+    ],
+    [
+     6,
+     18.2
+    ],
+    [
+     0,
+     19.1
+    ],
+    [
+     -6,
+     20.1
+    ],
+    [
+     -12,
+     21
+    ],
+    [
+     -18,
+     21.9
+    ]
+   ]
+  }
+ },
+ "day": {
+  "bytes": 2747504,
+  "frames": [
+   {
+    "hour": 0,
+    "file": "0000.heic",
+    "bytes": 10341,
+    "sha256": "77e61bf1f6b87c6b1d929071eac10adf51c9bcb5420d9fcf8f56eeb7e93a2ee9",
+    "brightness": 0.2821
+   },
+   {
+    "hour": 0.08333333333333333,
+    "file": "0005.heic",
+    "bytes": 10145,
+    "sha256": "69a7545565a91c5e6d21e0099d8abbbb399e97f5a370ed42f77f31d0ac8298f9",
+    "brightness": 0.2821
+   },
+   {
+    "hour": 0.16666666666666666,
+    "file": "0010.heic",
+    "bytes": 10244,
+    "sha256": "8a96ea3601eb324d6c6a6206aba624b22f69e9e9221c18a3ec995e653edaa7f3",
+    "brightness": 0.282
+   },
+   {
+    "hour": 0.25,
+    "file": "0015.heic",
+    "bytes": 10174,
+    "sha256": "21b8626d6ffd9dac58c484eec6a36e3441af56cbfb4112ec80f6b9f5764313d9",
+    "brightness": 0.2816
+   },
+   {
+    "hour": 0.3333333333333333,
+    "file": "0020.heic",
+    "bytes": 10236,
+    "sha256": "3e3bce676a35e1e86f73b43231b4c0c8f543710eae528899df50d49013c99348",
+    "brightness": 0.2811
+   },
+   {
+    "hour": 0.4166666666666667,
+    "file": "0025.heic",
+    "bytes": 10284,
+    "sha256": "f473a4622ab8b690944d97edd88bf8a69c91cfd8b1a14d82ea70d704367edcc6",
+    "brightness": 0.2804
+   },
+   {
+    "hour": 0.5,
+    "file": "0030.heic",
+    "bytes": 10094,
+    "sha256": "3c1f44d04c26894991ee474abd847f80c985f28c5b37d04842e8d80db5973f79",
+    "brightness": 0.2796
+   },
+   {
+    "hour": 0.5833333333333334,
+    "file": "0035.heic",
+    "bytes": 10122,
+    "sha256": "2b3fa57a78e3d3140fbee99360859ee7de9041c017236cb2e9826c55622b69f6",
+    "brightness": 0.2786
+   },
+   {
+    "hour": 0.6666666666666666,
+    "file": "0040.heic",
+    "bytes": 10009,
+    "sha256": "17f4d0d3bfbda8e00c166b28332880398f7f8b08f3d06ecd7e444477e247705a",
+    "brightness": 0.2776
+   },
+   {
+    "hour": 0.75,
+    "file": "0045.heic",
+    "bytes": 10062,
+    "sha256": "781cec183e5671a891dccf40342ec503569022fd1da28f98aa2ddd511b2d8eeb",
+    "brightness": 0.2766
+   },
+   {
+    "hour": 0.8333333333333334,
+    "file": "0050.heic",
+    "bytes": 9915,
+    "sha256": "a952031a3783a3ef065f5f53432f090267928c208b9ee7ec2573e68a6e2bfeee",
+    "brightness": 0.2757
+   },
+   {
+    "hour": 0.9166666666666666,
+    "file": "0055.heic",
+    "bytes": 10104,
+    "sha256": "dad70eab99141e9f6931ce89763ef1aaee7d6c0d822a31406952a4244e940148",
+    "brightness": 0.2748
+   },
+   {
+    "hour": 1,
+    "file": "0100.heic",
+    "bytes": 10331,
+    "sha256": "a4072370cb2b303e866b096c026306de5f66801dc4884c4d0210911e33b408b7",
+    "brightness": 0.2741
+   },
+   {
+    "hour": 1.0833333333333333,
+    "file": "0105.heic",
+    "bytes": 10094,
+    "sha256": "9b80628dbfa6c0365ed2bdeb850de55a3454b7564eb5a5bb0ec913ed6d2f8e11",
+    "brightness": 0.2733
+   },
+   {
+    "hour": 1.1666666666666667,
+    "file": "0110.heic",
+    "bytes": 10163,
+    "sha256": "9033dd0359cc6e2f72f026ad83b28118691593eb712101f2a134c5a54537dc7d",
+    "brightness": 0.2726
+   },
+   {
+    "hour": 1.25,
+    "file": "0115.heic",
+    "bytes": 10228,
+    "sha256": "f2bd26f73dbbf4dd988107d62af772a06f4648848031e6723fae780d3dcd81ae",
+    "brightness": 0.272
+   },
+   {
+    "hour": 1.3333333333333333,
+    "file": "0120.heic",
+    "bytes": 10148,
+    "sha256": "79b2b45d0ec2f68d7442df2f60ff65f74754af60c8d1a047eb244ea789e2975d",
+    "brightness": 0.2716
+   },
+   {
+    "hour": 1.4166666666666667,
+    "file": "0125.heic",
+    "bytes": 10256,
+    "sha256": "46137821fac1588d59637322a9c10b737e73e127ef264a5e2c63d7ea2341a860",
+    "brightness": 0.2713
+   },
+   {
+    "hour": 1.5,
+    "file": "0130.heic",
+    "bytes": 10244,
+    "sha256": "86daf96450dde95d643dfaf7ef66f506940795465f03766643ea64eb16c4827e",
+    "brightness": 0.2712
+   },
+   {
+    "hour": 1.5833333333333333,
+    "file": "0135.heic",
+    "bytes": 10139,
+    "sha256": "add917909b413e80653d9050e399ef9489a10ff85fef72c825192982437a6909",
+    "brightness": 0.2713
+   },
+   {
+    "hour": 1.6666666666666667,
+    "file": "0140.heic",
+    "bytes": 9992,
+    "sha256": "b3fb348b9445487c74ca0cb342433b2b8335be77c5e14436c4131cbf648c9eb1",
+    "brightness": 0.2713
+   },
+   {
+    "hour": 1.75,
+    "file": "0145.heic",
+    "bytes": 10282,
+    "sha256": "85f359b75d4ba8f8bcf03d46e9486caf8aa61ada0f3ca72d74e9f8ac76235c10",
+    "brightness": 0.2713
+   },
+   {
+    "hour": 1.8333333333333333,
+    "file": "0150.heic",
+    "bytes": 9999,
+    "sha256": "f2648a79639395064518b2a8b6167389fcaef73afaeab786a5ae2f1d35ae6ab3",
+    "brightness": 0.2713
+   },
+   {
+    "hour": 1.9166666666666667,
+    "file": "0155.heic",
+    "bytes": 10053,
+    "sha256": "07d5070d78cb07436b8df5695dd90759ed0de0ee0fa9e523fd58058110a5fa14",
+    "brightness": 0.2715
+   },
+   {
+    "hour": 2,
+    "file": "0200.heic",
+    "bytes": 9964,
+    "sha256": "6982718c94371babb07a942a998bf4fa0f49b07a7a3368e1dfd6999776d07156",
+    "brightness": 0.2716
+   },
+   {
+    "hour": 2.0833333333333335,
+    "file": "0205.heic",
+    "bytes": 10049,
+    "sha256": "4deb0c32d994fa98eda59adcde789f978dc817158f8cb0b545170d3e00e8d791",
+    "brightness": 0.2718
+   },
+   {
+    "hour": 2.1666666666666665,
+    "file": "0210.heic",
+    "bytes": 9996,
+    "sha256": "c622fd23a1dd755556b9ac0242e056fb783112ffcad56f76472429fba563d03b",
+    "brightness": 0.272
+   },
+   {
+    "hour": 2.25,
+    "file": "0215.heic",
+    "bytes": 10002,
+    "sha256": "18461d17500924629022975c2efa24f2f82480873592ef90f072425f97d51f6e",
+    "brightness": 0.2724
+   },
+   {
+    "hour": 2.3333333333333335,
+    "file": "0220.heic",
+    "bytes": 10067,
+    "sha256": "8475f237f37889ad981920912789d0f5d06c8905887df287cc592cae7f30041f",
+    "brightness": 0.2728
+   },
+   {
+    "hour": 2.4166666666666665,
+    "file": "0225.heic",
+    "bytes": 10028,
+    "sha256": "bf48308378aeadf86ff1a3d98e38c9b1bf1b8fc91e972aa3e2f98003be0ed4c5",
+    "brightness": 0.2732
+   },
+   {
+    "hour": 2.5,
+    "file": "0230.heic",
+    "bytes": 10082,
+    "sha256": "d9e45eda40c00752cc8ffc372120ecdc0243d5ddf9435e1203505f9c47d11481",
+    "brightness": 0.2737
+   },
+   {
+    "hour": 2.5833333333333335,
+    "file": "0235.heic",
+    "bytes": 10005,
+    "sha256": "3ebb678b057621392ba0f2c1f874ddd8a467d121dd1f9595ee9e5880642f7a28",
+    "brightness": 0.2745
+   },
+   {
+    "hour": 2.6666666666666665,
+    "file": "0240.heic",
+    "bytes": 10058,
+    "sha256": "2e1ed980b93c7efb3696fa28b6140e38ccff60eb153eb3abe5f409c4464a88f4",
+    "brightness": 0.2755
+   },
+   {
+    "hour": 2.75,
+    "file": "0245.heic",
+    "bytes": 10006,
+    "sha256": "97208c99d5337339f932815343f4cdcc4bb1c549455c1f819f202766febc63dd",
+    "brightness": 0.2764
+   },
+   {
+    "hour": 2.8333333333333335,
+    "file": "0250.heic",
+    "bytes": 9995,
+    "sha256": "9abada4d9a7074e3c43be62c8ad065aaf0fd660745e24d3f42e04e9349ff868e",
+    "brightness": 0.2769
+   },
+   {
+    "hour": 2.9166666666666665,
+    "file": "0255.heic",
+    "bytes": 9918,
+    "sha256": "8479ee1904dfefabf516941182c008060134d6c39834489b81b1b9fb7d5a6bc1",
+    "brightness": 0.2773
+   },
+   {
+    "hour": 3,
+    "file": "0300.heic",
+    "bytes": 9872,
+    "sha256": "d70a893924b40e0385624ca048f023a822ee9675b9917b7908d809e890a00023",
+    "brightness": 0.2779
+   },
+   {
+    "hour": 3.0833333333333335,
+    "file": "0305.heic",
+    "bytes": 9883,
+    "sha256": "334b094bd05e49664dc14d80bb4b287ece5caa2a1cd6dd35e3a1bc94a1193234",
+    "brightness": 0.2784
+   },
+   {
+    "hour": 3.1666666666666665,
+    "file": "0310.heic",
+    "bytes": 9764,
+    "sha256": "f029fe551a20bb44a4754f797e25bf2d322ee09d8184283c4f22a0260e0fb075",
+    "brightness": 0.2789
+   },
+   {
+    "hour": 3.25,
+    "file": "0315.heic",
+    "bytes": 9690,
+    "sha256": "1fa1b82e1de4eea6163fde04cdf9c9cbfd1a3243c76ce247316e89f29afabe32",
+    "brightness": 0.2794
+   },
+   {
+    "hour": 3.3333333333333335,
+    "file": "0320.heic",
+    "bytes": 9899,
+    "sha256": "35dffe8c091a8c63b00d5749c011c589400d0a321bcf50e411b70337c8145144",
+    "brightness": 0.2801
+   },
+   {
+    "hour": 3.4166666666666665,
+    "file": "0325.heic",
+    "bytes": 9813,
+    "sha256": "0d33a9c8b123fb0bcc50a9b14a8d27c2022a9b296d237c48c12acf722f643a80",
+    "brightness": 0.2809
+   },
+   {
+    "hour": 3.5,
+    "file": "0330.heic",
+    "bytes": 9822,
+    "sha256": "0cb750f3704da5eebfd1fc0289d4361419e61b0c3f390e2b2994cf9eae9ba6f4",
+    "brightness": 0.2816
+   },
+   {
+    "hour": 3.5833333333333335,
+    "file": "0335.heic",
+    "bytes": 9866,
+    "sha256": "80ae8f0463e5261b8e2db506524edf67b882934c89d697e3a261776571cc37b2",
+    "brightness": 0.2821
+   },
+   {
+    "hour": 3.6666666666666665,
+    "file": "0340.heic",
+    "bytes": 9682,
+    "sha256": "03a7e77ad1626252fe667df27606797dd20fd6195106ab375b94079008bf29dd",
+    "brightness": 0.2823
+   },
+   {
+    "hour": 3.75,
+    "file": "0345.heic",
+    "bytes": 9606,
+    "sha256": "a0c2b8bc7216a1ecb86011781f52c57466500e1900beac58ccb94d4e79e925cb",
+    "brightness": 0.2855
+   },
+   {
+    "hour": 3.8333333333333335,
+    "file": "0350.heic",
+    "bytes": 9641,
+    "sha256": "28ea486ce15d9a1875a10c491ac7808b70a7fe7892437e4ca33a752e3a32a992",
+    "brightness": 0.2896
+   },
+   {
+    "hour": 3.9166666666666665,
+    "file": "0355.heic",
+    "bytes": 9400,
+    "sha256": "92206ff2ad6183e8e1bb09456863598dda208ae1a4fdffebda447d937a73370a",
+    "brightness": 0.2944
+   },
+   {
+    "hour": 4,
+    "file": "0400.heic",
+    "bytes": 9430,
+    "sha256": "d075320fdee6e07abe7406adb81527a42e9a7ee32a3dd27c66ee0c81d8e223a0",
+    "brightness": 0.2999
+   },
+   {
+    "hour": 4.083333333333333,
+    "file": "0405.heic",
+    "bytes": 9203,
+    "sha256": "c8ad95059b61fccf42801c6c073d85a15c90a7ebf0211d0a65fba711f5a5e93a",
+    "brightness": 0.3063
+   },
+   {
+    "hour": 4.166666666666667,
+    "file": "0410.heic",
+    "bytes": 8956,
+    "sha256": "74c01e2baf1e57c22cb42b31912376821a3f3bcdd825fd6afaf4f0117490678e",
+    "brightness": 0.3143
+   },
+   {
+    "hour": 4.25,
+    "file": "0415.heic",
+    "bytes": 8606,
+    "sha256": "e609441722fd1e0a8531a58d98f347f5b9130584a397610811e488f6d60d401a",
+    "brightness": 0.3225
+   },
+   {
+    "hour": 4.333333333333333,
+    "file": "0420.heic",
+    "bytes": 8387,
+    "sha256": "83debbb80fb8fa0410ae70590b18a3f865293a07a279b87a571569c1bffa039e",
+    "brightness": 0.3313
+   },
+   {
+    "hour": 4.416666666666667,
+    "file": "0425.heic",
+    "bytes": 8296,
+    "sha256": "8c1e14c239afcc9b44a9ef59c9e3edae1a3a7d3c84dd34153d641b3b14b262fc",
+    "brightness": 0.3415
+   },
+   {
+    "hour": 4.5,
+    "file": "0430.heic",
+    "bytes": 8003,
+    "sha256": "d8081f171c9436ad74953a1f56715ee0e78765ca653cb91e1c699d9f8d3656f2",
+    "brightness": 0.3534
+   },
+   {
+    "hour": 4.583333333333333,
+    "file": "0435.heic",
+    "bytes": 7812,
+    "sha256": "bef5c8007e7d15424c2ffd3b055cc5d29a3c4cefbad55b5a8292714d726c032b",
+    "brightness": 0.3646
+   },
+   {
+    "hour": 4.666666666666667,
+    "file": "0440.heic",
+    "bytes": 7865,
+    "sha256": "56f22f9394daa8a63ede4ef7989d5546fff32e16aa4cc5d6b16ced67a5dce457",
+    "brightness": 0.376
+   },
+   {
+    "hour": 4.75,
+    "file": "0445.heic",
+    "bytes": 7863,
+    "sha256": "919a91b69e7e44aab48317a477329cae6dbdb34ab4b7025188cf40e2b28aa098",
+    "brightness": 0.3876
+   },
+   {
+    "hour": 4.833333333333333,
+    "file": "0450.heic",
+    "bytes": 7799,
+    "sha256": "3902279ce82cb757e60ea2f5035b90011ed2601374eaba35233ad23a74180d52",
+    "brightness": 0.3992
+   },
+   {
+    "hour": 4.916666666666667,
+    "file": "0455.heic",
+    "bytes": 7741,
+    "sha256": "7fcfc7e44d429dbf7a6579fe5571494d08846e3099e6b4daf429a9a35372ceb8",
+    "brightness": 0.4099
+   },
+   {
+    "hour": 5,
+    "file": "0500.heic",
+    "bytes": 7589,
+    "sha256": "d4d0eb5a8654b112dfc7c4c878f50358869fff3dcfe907cc7ccaa4669ec9bf2e",
+    "brightness": 0.4193
+   },
+   {
+    "hour": 5.083333333333333,
+    "file": "0505.heic",
+    "bytes": 7682,
+    "sha256": "90bb08cfea6ca3273e12327b889ec400d212160b35a740e26516ffc617624a13",
+    "brightness": 0.4275
+   },
+   {
+    "hour": 5.166666666666667,
+    "file": "0510.heic",
+    "bytes": 7689,
+    "sha256": "f2a61224b60c85e8e1e4f87cf52440accfa6003cd8f770da3a619a4e2272d950",
+    "brightness": 0.436
+   },
+   {
+    "hour": 5.25,
+    "file": "0515.heic",
+    "bytes": 7728,
+    "sha256": "644c6544fcbd8161843443f5933a50b246605220ae7aff50f4bab549b352b5e9",
+    "brightness": 0.443
+   },
+   {
+    "hour": 5.333333333333333,
+    "file": "0520.heic",
+    "bytes": 7684,
+    "sha256": "579fbb4a5ea2497383d1584041c64fdf5ba9d4a8dd6cc667c5cfbc841bb13fbb",
+    "brightness": 0.4491
+   },
+   {
+    "hour": 5.416666666666667,
+    "file": "0525.heic",
+    "bytes": 7677,
+    "sha256": "6cff146cf217f09c93003af4cb88081abc747416a091e1b22b5afc6638bc07aa",
+    "brightness": 0.4536
+   },
+   {
+    "hour": 5.5,
+    "file": "0530.heic",
+    "bytes": 7689,
+    "sha256": "70ad044e0cf1249198551e5e5d6fb79b6b62506ca244b300b7501e760e9906b1",
+    "brightness": 0.4566
+   },
+   {
+    "hour": 5.583333333333333,
+    "file": "0535.heic",
+    "bytes": 7710,
+    "sha256": "14e0b06129ca3ec2141448a0cad5a2ab5a2ac1916481b0e7847a434c8b488af3",
+    "brightness": 0.4588
+   },
+   {
+    "hour": 5.666666666666667,
+    "file": "0540.heic",
+    "bytes": 7752,
+    "sha256": "40843e78d0d2ec81ea269bc0561bc672afb5dc09897fdd22fa117295c1b84c44",
+    "brightness": 0.4598
+   },
+   {
+    "hour": 5.75,
+    "file": "0545.heic",
+    "bytes": 7765,
+    "sha256": "4fc1be6218ca7e7e1f77c531b2c7a2be0017f3c5fb4a0fbb3cc4e24f0bf505f2",
+    "brightness": 0.4608
+   },
+   {
+    "hour": 5.833333333333333,
+    "file": "0550.heic",
+    "bytes": 7873,
+    "sha256": "e3a65bee5f182a18fcd95c197fa7265e2a98c0c0ac6617cc2d764edf24a7bfc7",
+    "brightness": 0.4631
+   },
+   {
+    "hour": 5.916666666666667,
+    "file": "0555.heic",
+    "bytes": 7853,
+    "sha256": "c749194542fa41cd373e71c3884a7a16a68bde87d2af68d415b1314b58676ec0",
+    "brightness": 0.4643
+   },
+   {
+    "hour": 6,
+    "file": "0600.heic",
+    "bytes": 7949,
+    "sha256": "01df9c083533d405223e48a6ddab063f0cc8f9e82a8f38698a7216a9234dccfe",
+    "brightness": 0.4663
+   },
+   {
+    "hour": 6.083333333333333,
+    "file": "0605.heic",
+    "bytes": 7927,
+    "sha256": "ee6128d9ed1a929789f87a82dfeafe84bacb448eba41658324d239732d262f29",
+    "brightness": 0.469
+   },
+   {
+    "hour": 6.166666666666667,
+    "file": "0610.heic",
+    "bytes": 7993,
+    "sha256": "304981cc3a734c59eeb6e72172c0cecf1b2652f711e511d2b38b56e07a558503",
+    "brightness": 0.472
+   },
+   {
+    "hour": 6.25,
+    "file": "0615.heic",
+    "bytes": 8041,
+    "sha256": "82615a11862ecb9a982dc0ab6bd66cfaf9e6df0e16028e0b5f0d6d00e2bcc423",
+    "brightness": 0.4743
+   },
+   {
+    "hour": 6.333333333333333,
+    "file": "0620.heic",
+    "bytes": 8143,
+    "sha256": "2954582c892a9ef6cb6258c9060cab29bbf801b9457d0cd271d138095f08b2d7",
+    "brightness": 0.4775
+   },
+   {
+    "hour": 6.416666666666667,
+    "file": "0625.heic",
+    "bytes": 8207,
+    "sha256": "957a49f3d653804907d0f03761d44eb09418ad0e728e690ad5cef710b0159868",
+    "brightness": 0.4805
+   },
+   {
+    "hour": 6.5,
+    "file": "0630.heic",
+    "bytes": 8205,
+    "sha256": "6df6295136acfe947a7e42c0bec9cf6a3e590f3475d240c61ffd9f413f5002b9",
+    "brightness": 0.4834
+   },
+   {
+    "hour": 6.583333333333333,
+    "file": "0635.heic",
+    "bytes": 8303,
+    "sha256": "3b87242ee0e2edbca836980d44c212a30a3b2f0280e7e73581bfb7eb0c4f6016",
+    "brightness": 0.4869
+   },
+   {
+    "hour": 6.666666666666667,
+    "file": "0640.heic",
+    "bytes": 8429,
+    "sha256": "7055fbccb14e40dce2ecaa87c57ce5ea4e4c7ae585ddeb6d4809d19969b7fa30",
+    "brightness": 0.4899
+   },
+   {
+    "hour": 6.75,
+    "file": "0645.heic",
+    "bytes": 8553,
+    "sha256": "e9ada30337a075d316b6bb0ff0157ee322a7e64ab7d9436607f9b8490226e933",
+    "brightness": 0.4933
+   },
+   {
+    "hour": 6.833333333333333,
+    "file": "0650.heic",
+    "bytes": 8530,
+    "sha256": "59eaeeda58f9b19d465dea9d4f62dfc2896e7efcb2a03c3b8f5bcf0fa30b2e75",
+    "brightness": 0.4959
+   },
+   {
+    "hour": 6.916666666666667,
+    "file": "0655.heic",
+    "bytes": 8688,
+    "sha256": "5ec964241d3f58f9befd717a0b35ce5178f32da439f1b6ac54a29a4b3ff5f57b",
+    "brightness": 0.4987
+   },
+   {
+    "hour": 7,
+    "file": "0700.heic",
+    "bytes": 8714,
+    "sha256": "3527573a1f6a2b35d719dc470154553c244e036651ba44ce4bd0b3141fdc648f",
+    "brightness": 0.5023
+   },
+   {
+    "hour": 7.083333333333333,
+    "file": "0705.heic",
+    "bytes": 8689,
+    "sha256": "8c6b7751957b01e2855d7d0274657a525b5839dbef7a48751bdf564f6facb6e1",
+    "brightness": 0.505
+   },
+   {
+    "hour": 7.166666666666667,
+    "file": "0710.heic",
+    "bytes": 8783,
+    "sha256": "fb5e405ce6d559e2968ed5fef34a1669feb3ec42ad2f97479465871788124b10",
+    "brightness": 0.5075
+   },
+   {
+    "hour": 7.25,
+    "file": "0715.heic",
+    "bytes": 8833,
+    "sha256": "08ea2bd0738c0d5b70c50ea2d5ae0c52b523e890934ac3af3799596ddd3dae7f",
+    "brightness": 0.5093
+   },
+   {
+    "hour": 7.333333333333333,
+    "file": "0720.heic",
+    "bytes": 8948,
+    "sha256": "b9fb7362ad45c2626a3e5671e2fd4eb98ca5b1e1bbe082e130f6c3399b765561",
+    "brightness": 0.5113
+   },
+   {
+    "hour": 7.416666666666667,
+    "file": "0725.heic",
+    "bytes": 8863,
+    "sha256": "e1030f098de101e6f60b43e33dbc3ffc26e323bad2233403a835de120cb548f9",
+    "brightness": 0.5128
+   },
+   {
+    "hour": 7.5,
+    "file": "0730.heic",
+    "bytes": 8807,
+    "sha256": "4db5d50eb74f0772f5f55092335447c39aa3e97bbe91a7ba60fc4eff397d4cee",
+    "brightness": 0.5138
+   },
+   {
+    "hour": 7.583333333333333,
+    "file": "0735.heic",
+    "bytes": 8815,
+    "sha256": "77ca91cf26dcc122f42cf1c73ae7abd01cd5d3183f06a08d3d8ebf5e1a4f5de3",
+    "brightness": 0.5146
+   },
+   {
+    "hour": 7.666666666666667,
+    "file": "0740.heic",
+    "bytes": 8746,
+    "sha256": "ffc3f6ed316a8833d155d4a59da904a207c84d3ebb6455854d43cedbd37265bc",
+    "brightness": 0.5144
+   },
+   {
+    "hour": 7.75,
+    "file": "0745.heic",
+    "bytes": 8706,
+    "sha256": "8f3284e2147ffae4d9ec7d3656b5bf30501732ab9ed4cb08c1fa3714cbaefeeb",
+    "brightness": 0.5143
+   },
+   {
+    "hour": 7.833333333333333,
+    "file": "0750.heic",
+    "bytes": 8783,
+    "sha256": "86f51fb2dbfa5646cd47b6e770fb96b93c60efd40b12bc36160e8ca622d044fd",
+    "brightness": 0.5142
+   },
+   {
+    "hour": 7.916666666666667,
+    "file": "0755.heic",
+    "bytes": 8791,
+    "sha256": "00dc421a7c096ecf5a2c26089b07d0203afc471c0ea1189ce4e1d00d04c04373",
+    "brightness": 0.5142
+   },
+   {
+    "hour": 8,
+    "file": "0800.heic",
+    "bytes": 8893,
+    "sha256": "da24ab0aeae1c1b172db63470853acb0e780046486af4c7ee64426f5317ca213",
+    "brightness": 0.5133
+   },
+   {
+    "hour": 8.083333333333334,
+    "file": "0805.heic",
+    "bytes": 8843,
+    "sha256": "685d407b54d8acb2ccc8d2493ed4f1c267bea866559b3e18e8b15f9ac818bb0f",
+    "brightness": 0.5127
+   },
+   {
+    "hour": 8.166666666666666,
+    "file": "0810.heic",
+    "bytes": 8996,
+    "sha256": "f3d74c276bb2960dfecd56cac7194edf35e6cdc5315a93789b0efbafa915e146",
+    "brightness": 0.5118
+   },
+   {
+    "hour": 8.25,
+    "file": "0815.heic",
+    "bytes": 9113,
+    "sha256": "c883cf5f7659375d638a0194329f5d1f149d005dab052f1bd3d64f548e998eff",
+    "brightness": 0.5108
+   },
+   {
+    "hour": 8.333333333333334,
+    "file": "0820.heic",
+    "bytes": 9280,
+    "sha256": "6e72e62a6e6086a70815c08bb58dfe0f9699a53dda1eeff4f3bcd91717bed2ce",
+    "brightness": 0.5095
+   },
+   {
+    "hour": 8.416666666666666,
+    "file": "0825.heic",
+    "bytes": 9289,
+    "sha256": "6477dabb3b47aba4e9f3327cdf46dc03012f8ece660651af399f9e0a9edc601b",
+    "brightness": 0.5087
+   },
+   {
+    "hour": 8.5,
+    "file": "0830.heic",
+    "bytes": 9397,
+    "sha256": "5f63a1e6c9c5633591234882f656aa635a162d39c428dae320203bd2b2588aa2",
+    "brightness": 0.5074
+   },
+   {
+    "hour": 8.583333333333334,
+    "file": "0835.heic",
+    "bytes": 9507,
+    "sha256": "383b4af4f456a50a8b72d29f2a3834c7e8403d750483b22bedc88f5b6ef0e0d4",
+    "brightness": 0.5059
+   },
+   {
+    "hour": 8.666666666666666,
+    "file": "0840.heic",
+    "bytes": 9507,
+    "sha256": "f8849282aa816b728bda4d2d1c1f31f42a460f8b5ffa91d6fce3c2373a7d573a",
+    "brightness": 0.5039
+   },
+   {
+    "hour": 8.75,
+    "file": "0845.heic",
+    "bytes": 9499,
+    "sha256": "dd15b7220eca172367b185efc426fda48e1395fea4abe6c6de379c16dc5b3dc1",
+    "brightness": 0.5022
+   },
+   {
+    "hour": 8.833333333333334,
+    "file": "0850.heic",
+    "bytes": 9623,
+    "sha256": "3cf59d596a901d609b0cf7fd6f50cd03ff8eed2723a66e90c47759c3ffc34aa9",
+    "brightness": 0.5008
+   },
+   {
+    "hour": 8.916666666666666,
+    "file": "0855.heic",
+    "bytes": 9821,
+    "sha256": "753404f1f4f0ebeebe8124a5fccf01d35103e15b63b5ba4bb53736acab3ee098",
+    "brightness": 0.4992
+   },
+   {
+    "hour": 9,
+    "file": "0900.heic",
+    "bytes": 9945,
+    "sha256": "9a1ea0557b7a5fe1af649ea7f0ac208764e9d60b7a7d829dd8d63917fed9028f",
+    "brightness": 0.498
+   },
+   {
+    "hour": 9.083333333333334,
+    "file": "0905.heic",
+    "bytes": 10047,
+    "sha256": "9b5eb879c4fcf28eebd810bbbc49df8720ab9f8fc4fca1288fa22aa641257fcf",
+    "brightness": 0.4965
+   },
+   {
+    "hour": 9.166666666666666,
+    "file": "0910.heic",
+    "bytes": 10188,
+    "sha256": "5ccb33d33ba872e22759be2c9fd43f6b1e87141ec2dc19badc7fe37655b45b13",
+    "brightness": 0.4942
+   },
+   {
+    "hour": 9.25,
+    "file": "0915.heic",
+    "bytes": 10204,
+    "sha256": "b0c216c413bf6ca44a06fba41a19c40f87ee1af8de4f0a4be2bb13bb65922f9b",
+    "brightness": 0.4919
+   },
+   {
+    "hour": 9.333333333333334,
+    "file": "0920.heic",
+    "bytes": 10169,
+    "sha256": "d1196a2333c96d916dcf967c8db6451251289d81c322e9f636c94e9894fd4d00",
+    "brightness": 0.4895
+   },
+   {
+    "hour": 9.416666666666666,
+    "file": "0925.heic",
+    "bytes": 10250,
+    "sha256": "97bdaaf8f62460a150ec3e794ffe37e42a593e271f70dbb6a9d8a4be65a03881",
+    "brightness": 0.4874
+   },
+   {
+    "hour": 9.5,
+    "file": "0930.heic",
+    "bytes": 10250,
+    "sha256": "a69620f4535e601ec7a17c286c75246dc1bbbc008d730b058c306ea9da340df8",
+    "brightness": 0.4848
+   },
+   {
+    "hour": 9.583333333333334,
+    "file": "0935.heic",
+    "bytes": 10220,
+    "sha256": "dcfc83d416bf8fa51040cb8bee17cd5281745520c89431884483140c5f953687",
+    "brightness": 0.4825
+   },
+   {
+    "hour": 9.666666666666666,
+    "file": "0940.heic",
+    "bytes": 10229,
+    "sha256": "fdd6c495b7c5b922b8d19069121c9a0eeb81c1478f396c26cd3fb2178166ce27",
+    "brightness": 0.4803
+   },
+   {
+    "hour": 9.75,
+    "file": "0945.heic",
+    "bytes": 10287,
+    "sha256": "d84da949c07f225dcdcc92ea615dc14ebe323f4429ad7709728e25a24b8bbf6b",
+    "brightness": 0.4781
+   },
+   {
+    "hour": 9.833333333333334,
+    "file": "0950.heic",
+    "bytes": 10268,
+    "sha256": "e9029a6cd0ef72bc8be5ab120eda501db3e55e32d4ccd9c5cd71c6882d80d0b7",
+    "brightness": 0.4772
+   },
+   {
+    "hour": 9.916666666666666,
+    "file": "0955.heic",
+    "bytes": 10156,
+    "sha256": "87529525b54704fe764deabb13b312f79ddaa1afdfdeb8d186665be4ea2f24e8",
+    "brightness": 0.4758
+   },
+   {
+    "hour": 10,
+    "file": "1000.heic",
+    "bytes": 10083,
+    "sha256": "36cf46ab2631449d7fb63c9a697f2f3a2e9ea0bfec7d24baeb68ea806b492109",
+    "brightness": 0.4749
+   },
+   {
+    "hour": 10.083333333333334,
+    "file": "1005.heic",
+    "bytes": 10189,
+    "sha256": "450b681c638c477041c619316cf25ff7655074b412c652c33a1e8d6603ca3fc9",
+    "brightness": 0.474
+   },
+   {
+    "hour": 10.166666666666666,
+    "file": "1010.heic",
+    "bytes": 10180,
+    "sha256": "8a64f0a83c33b3af9843904dabfbb2e8739b35f1e7429f7ee4671c1177367577",
+    "brightness": 0.4738
+   },
+   {
+    "hour": 10.25,
+    "file": "1015.heic",
+    "bytes": 10083,
+    "sha256": "7fc9ae5711e3a3cd5bfd2dc7a7d4123c7cc6e058dae1c6752174b16eb9808d75",
+    "brightness": 0.4739
+   },
+   {
+    "hour": 10.333333333333334,
+    "file": "1020.heic",
+    "bytes": 10198,
+    "sha256": "bca1539b5162d5d469e4db643e2abaa916fa750d3e11ac33f1c2bfade50ea132",
+    "brightness": 0.4741
+   },
+   {
+    "hour": 10.416666666666666,
+    "file": "1025.heic",
+    "bytes": 10296,
+    "sha256": "aca00eac6efe9929da878617e998c9d8eeac0486f35cf7145ded00119a29895e",
+    "brightness": 0.4744
+   },
+   {
+    "hour": 10.5,
+    "file": "1030.heic",
+    "bytes": 10286,
+    "sha256": "d20ae5154887d663ca534ae62b2682ba9e7f00165dfc18590b1638ba1e1e22a2",
+    "brightness": 0.4747
+   },
+   {
+    "hour": 10.583333333333334,
+    "file": "1035.heic",
+    "bytes": 10473,
+    "sha256": "2791acb5c6fa864fa0abee3c65cb7d85bf3a314e64b079857d6de438e7e7df5b",
+    "brightness": 0.4748
+   },
+   {
+    "hour": 10.666666666666666,
+    "file": "1040.heic",
+    "bytes": 10457,
+    "sha256": "0e6c2ba7eee6c2948d38b31ab5eb65f696312cfe6f6d74e3c71d90934c35553b",
+    "brightness": 0.4749
+   },
+   {
+    "hour": 10.75,
+    "file": "1045.heic",
+    "bytes": 10425,
+    "sha256": "48c08e4a3687640f03daed582b8d19223bff462f4b19681ea113dc636421d62c",
+    "brightness": 0.4753
+   },
+   {
+    "hour": 10.833333333333334,
+    "file": "1050.heic",
+    "bytes": 10450,
+    "sha256": "ce750adf030a90fee2671d29323fcab379f13c5ec6b86d38fb7be1974aedda85",
+    "brightness": 0.4762
+   },
+   {
+    "hour": 10.916666666666666,
+    "file": "1055.heic",
+    "bytes": 10526,
+    "sha256": "27d476dc287b22c25ed5811a6010b32dc76bc13c38c0b7679976364a3936d8de",
+    "brightness": 0.4771
+   },
+   {
+    "hour": 11,
+    "file": "1100.heic",
+    "bytes": 10610,
+    "sha256": "542432fe0067eb271913172d175f4abc07f386115242d1cbe5ad8835e138d3f8",
+    "brightness": 0.4783
+   },
+   {
+    "hour": 11.083333333333334,
+    "file": "1105.heic",
+    "bytes": 10720,
+    "sha256": "98e62abb0d5c7507ce6058a46bd038d155d2fa0d8e038bcad0371fe0a7ca217b",
+    "brightness": 0.48
+   },
+   {
+    "hour": 11.166666666666666,
+    "file": "1110.heic",
+    "bytes": 10708,
+    "sha256": "45b2d30bcfd02e50fb8adbdf0bd0867c64efdebc9d53d004e87b406dd42c6058",
+    "brightness": 0.4816
+   },
+   {
+    "hour": 11.25,
+    "file": "1115.heic",
+    "bytes": 10705,
+    "sha256": "210ffd5cdf5bdcbb60214e4f7ad344be3a2992505ce377ad09c249db4d2e4e6b",
+    "brightness": 0.4826
+   },
+   {
+    "hour": 11.333333333333334,
+    "file": "1120.heic",
+    "bytes": 10792,
+    "sha256": "fa4701f099a8bfa757dc6d9c7056b003e0e5a8b71daecd6d5702e84a89b2ec09",
+    "brightness": 0.483
+   },
+   {
+    "hour": 11.416666666666666,
+    "file": "1125.heic",
+    "bytes": 10830,
+    "sha256": "9d93e1b66dd168262cb6dedbc26de7bcbe3e751d5fd1c8e637d69bfe2f6c2d5d",
+    "brightness": 0.4832
+   },
+   {
+    "hour": 11.5,
+    "file": "1130.heic",
+    "bytes": 10794,
+    "sha256": "ca9c58ddfbb0c3646f04c21fe53f2f9856bf9d05d49a7b10afe4a3c3f6b4d4c6",
+    "brightness": 0.4832
+   },
+   {
+    "hour": 11.583333333333334,
+    "file": "1135.heic",
+    "bytes": 10818,
+    "sha256": "b868b479275f86af4c51498aa9c3e63d8e5a1355af2e615dd755adae9d196569",
+    "brightness": 0.4831
+   },
+   {
+    "hour": 11.666666666666666,
+    "file": "1140.heic",
+    "bytes": 10839,
+    "sha256": "bb9ef713b7f4a6710cdf42587fb25fa4228677262ccc6a30d351b064990041ef",
+    "brightness": 0.4827
+   },
+   {
+    "hour": 11.75,
+    "file": "1145.heic",
+    "bytes": 10856,
+    "sha256": "de2f8218831aec988ac6267df69a3d5bbfe54e605084bcfea06a759bf4935f93",
+    "brightness": 0.4817
+   },
+   {
+    "hour": 11.833333333333334,
+    "file": "1150.heic",
+    "bytes": 10705,
+    "sha256": "eec6224c97f182fe19f12a05ccc1c79410f2d870fd9deef994a94198ba809e07",
+    "brightness": 0.4805
+   },
+   {
+    "hour": 11.916666666666666,
+    "file": "1155.heic",
+    "bytes": 10717,
+    "sha256": "f7e53d4feae82068266c71540ade4282d9dd00ec98f164a1d76d0634c42693a5",
+    "brightness": 0.4792
+   },
+   {
+    "hour": 12,
+    "file": "1200.heic",
+    "bytes": 10729,
+    "sha256": "3c660636fce415159dc4bff60bf04d1bf2b178257442b561b66681511bfcfecc",
+    "brightness": 0.4779
+   },
+   {
+    "hour": 12.083333333333334,
+    "file": "1205.heic",
+    "bytes": 10609,
+    "sha256": "5bf177a8f134abbc3bf0eb0540481ec400f88a44e82abacf6e98f8fdf3f9df84",
+    "brightness": 0.4766
+   },
+   {
+    "hour": 12.166666666666666,
+    "file": "1210.heic",
+    "bytes": 10617,
+    "sha256": "5dfa17c281d17bdf005698d8ec16b73d2212acbf9da087b85465f4fc047bb34c",
+    "brightness": 0.4753
+   },
+   {
+    "hour": 12.25,
+    "file": "1215.heic",
+    "bytes": 10511,
+    "sha256": "e970a5e1bd416f590a9201c8cb659f33e5b4cd10eb2bd2a123a84341918fd34a",
+    "brightness": 0.4745
+   },
+   {
+    "hour": 12.333333333333334,
+    "file": "1220.heic",
+    "bytes": 10567,
+    "sha256": "f9f21acf04bcfc1bd996c86963e11cfdc76c9d0f5682c00b0021c7b808b86d56",
+    "brightness": 0.4741
+   },
+   {
+    "hour": 12.416666666666666,
+    "file": "1225.heic",
+    "bytes": 10511,
+    "sha256": "c8be7b08ad793b9af2fa1604784a6734f2f0f5bce9f3262bb7116efbad70b55c",
+    "brightness": 0.4741
+   },
+   {
+    "hour": 12.5,
+    "file": "1230.heic",
+    "bytes": 10591,
+    "sha256": "cc2504845163a23437c811e46b330248129651efca8cc18dfe75c924b83fcdd5",
+    "brightness": 0.4745
+   },
+   {
+    "hour": 12.583333333333334,
+    "file": "1235.heic",
+    "bytes": 10625,
+    "sha256": "251ea8ec067f71b575b797a2325427f183b24d56a331bc1fd7a8534a30aa97b5",
+    "brightness": 0.4741
+   },
+   {
+    "hour": 12.666666666666666,
+    "file": "1240.heic",
+    "bytes": 10569,
+    "sha256": "fb0893e849842f0ac317755f537620f9d24be06d20bfd55e196951c34c1a9c68",
+    "brightness": 0.4733
+   },
+   {
+    "hour": 12.75,
+    "file": "1245.heic",
+    "bytes": 10509,
+    "sha256": "90cf3724c2aeb08600c13108a51c98b91f9b3d3a6689184cba22311fdb1f10e6",
+    "brightness": 0.4721
+   },
+   {
+    "hour": 12.833333333333334,
+    "file": "1250.heic",
+    "bytes": 10402,
+    "sha256": "ef29f3ea66b387ff6277a1ea9113bc3e737e128ed4e1ac39e5293228b19ce587",
+    "brightness": 0.4697
+   },
+   {
+    "hour": 12.916666666666666,
+    "file": "1255.heic",
+    "bytes": 10323,
+    "sha256": "95a3284dbcc8895224c78c503bafb0d1cc19499f212efb517d91f8abaf1ca957",
+    "brightness": 0.4666
+   },
+   {
+    "hour": 13,
+    "file": "1300.heic",
+    "bytes": 10127,
+    "sha256": "0b743898bc505a0c6487e6e77f0c7e89a62756bfabde1f1fe933d43f7f9053f6",
+    "brightness": 0.4626
+   },
+   {
+    "hour": 13.083333333333334,
+    "file": "1305.heic",
+    "bytes": 9929,
+    "sha256": "c490f88de07a963b015fe7e7dc9dab8af830a9d11683d0e99b033b7bb0740be3",
+    "brightness": 0.4577
+   },
+   {
+    "hour": 13.166666666666666,
+    "file": "1310.heic",
+    "bytes": 9783,
+    "sha256": "1bb4ff8efbec6fc11cd910e4c08d186de81ca3bfc52aa4471a357c8edf9b797d",
+    "brightness": 0.4525
+   },
+   {
+    "hour": 13.25,
+    "file": "1315.heic",
+    "bytes": 9496,
+    "sha256": "4b667cc3c348c05301819fede4a27162180fa5b9616ef7e3ab7482df37e7a288",
+    "brightness": 0.447
+   },
+   {
+    "hour": 13.333333333333334,
+    "file": "1320.heic",
+    "bytes": 9379,
+    "sha256": "a219345a214ba19a3d84f1cca7b59bbde74b4b44e8cea77e2cc17db04cd3c54e",
+    "brightness": 0.4409
+   },
+   {
+    "hour": 13.416666666666666,
+    "file": "1325.heic",
+    "bytes": 9039,
+    "sha256": "9858ba3a1780c17c12c6f8459a9d4d1b7b9ba63e5f443282a9652ef45610c729",
+    "brightness": 0.4349
+   },
+   {
+    "hour": 13.5,
+    "file": "1330.heic",
+    "bytes": 8846,
+    "sha256": "a26e92c77dbe72c557ba67a7c34231f61f023dd7a78860a5c63b1adeb660aea0",
+    "brightness": 0.4277
+   },
+   {
+    "hour": 13.583333333333334,
+    "file": "1335.heic",
+    "bytes": 8646,
+    "sha256": "6dfa79b273e2ee1ac4f6802a3429b7d69ccc61560e3587b92114fc3e59647101",
+    "brightness": 0.4219
+   },
+   {
+    "hour": 13.666666666666666,
+    "file": "1340.heic",
+    "bytes": 8508,
+    "sha256": "385dd6a2e9b71a46054a6ada3af724675fba74ab3d2a673a1280176e379ad946",
+    "brightness": 0.4161
+   },
+   {
+    "hour": 13.75,
+    "file": "1345.heic",
+    "bytes": 8172,
+    "sha256": "c84b2cf01797578defb49567cbb64ad48de843d0d9bdd87a8ffa26adef4dde99",
+    "brightness": 0.4108
+   },
+   {
+    "hour": 13.833333333333334,
+    "file": "1350.heic",
+    "bytes": 8087,
+    "sha256": "9a378c7abac54dd0687ad01f9c8477f39ffe686433fbcf9d5ef918e40a319437",
+    "brightness": 0.4063
+   },
+   {
+    "hour": 13.916666666666666,
+    "file": "1355.heic",
+    "bytes": 7928,
+    "sha256": "3365e7bc2f5f3f192d0f582105fcd49575cd9ce45aa8b5cdaa17543d6d09f3e0",
+    "brightness": 0.4019
+   },
+   {
+    "hour": 14,
+    "file": "1400.heic",
+    "bytes": 7680,
+    "sha256": "208604189dd9eb5e6f82a1bdbcdffddf8add5547b26d1d044a9597a48e676991",
+    "brightness": 0.3983
+   },
+   {
+    "hour": 14.083333333333334,
+    "file": "1405.heic",
+    "bytes": 7538,
+    "sha256": "d8612c84cbf68fe8d56a096d8f22eb6d955ec34ad289837fe610ae291db12f79",
+    "brightness": 0.3945
+   },
+   {
+    "hour": 14.166666666666666,
+    "file": "1410.heic",
+    "bytes": 7478,
+    "sha256": "f3ec80f9cadc32dde88bcb93f1d57801375259125ee7666df392f2610e1dbd65",
+    "brightness": 0.3911
+   },
+   {
+    "hour": 14.25,
+    "file": "1415.heic",
+    "bytes": 7306,
+    "sha256": "5cf7ccdcdf05943498d0c271daf6b38749da167b7c311f1418d319cd73c2d663",
+    "brightness": 0.3891
+   },
+   {
+    "hour": 14.333333333333334,
+    "file": "1420.heic",
+    "bytes": 7237,
+    "sha256": "5d9c58fd8da4e4cd1dc83b8a044cb43b5c61f41bca63431d5a768195419c94ac",
+    "brightness": 0.3878
+   },
+   {
+    "hour": 14.416666666666666,
+    "file": "1425.heic",
+    "bytes": 7284,
+    "sha256": "3171fdb3670f2e52bd65595c9e5045d9fade9b3493e822363fd86ecec321c5a1",
+    "brightness": 0.388
+   },
+   {
+    "hour": 14.5,
+    "file": "1430.heic",
+    "bytes": 7276,
+    "sha256": "cf72e33ba0919955ad2f764c315288730c2bf20e424b49ec1a6583108a768707",
+    "brightness": 0.3892
+   },
+   {
+    "hour": 14.583333333333334,
+    "file": "1435.heic",
+    "bytes": 7352,
+    "sha256": "10639b3ace86d8b71e25888373c6e280e4a2001ee7cb5672523ebdba70433da6",
+    "brightness": 0.3917
+   },
+   {
+    "hour": 14.666666666666666,
+    "file": "1440.heic",
+    "bytes": 7403,
+    "sha256": "a189d8e7dec18f1ffafb7a524fcfb86c94eed8a5106518f37eedb619f994b083",
+    "brightness": 0.3955
+   },
+   {
+    "hour": 14.75,
+    "file": "1445.heic",
+    "bytes": 7476,
+    "sha256": "af6b65c6dea94867cc21d002365d2ab60b3cc2692de19db77b91e08a512f5e17",
+    "brightness": 0.4005
+   },
+   {
+    "hour": 14.833333333333334,
+    "file": "1450.heic",
+    "bytes": 7628,
+    "sha256": "4e05b3737bef6b9fbe142fac82e3ece102d3d20c2922190752c95f851a224b66",
+    "brightness": 0.4065
+   },
+   {
+    "hour": 14.916666666666666,
+    "file": "1455.heic",
+    "bytes": 7667,
+    "sha256": "3e958ff7c8aacfebc3cef3d573d822adb585f4eb3f5317738eae197a197bb058",
+    "brightness": 0.4138
+   },
+   {
+    "hour": 15,
+    "file": "1500.heic",
+    "bytes": 7884,
+    "sha256": "7c3d853f206098d6c399585e22dc36ddc88e9588ba4a753d2228d92ebea5d2c7",
+    "brightness": 0.4213
+   },
+   {
+    "hour": 15.083333333333334,
+    "file": "1505.heic",
+    "bytes": 8052,
+    "sha256": "c918d442882ab02e872786f308461c686bd7154d95f5b346e9bc2c27dd5f079b",
+    "brightness": 0.4298
+   },
+   {
+    "hour": 15.166666666666666,
+    "file": "1510.heic",
+    "bytes": 8201,
+    "sha256": "ebbeeeb782605d2522ef9818083c3c81ad7fc32944a466eab5bfc844412ee918",
+    "brightness": 0.4383
+   },
+   {
+    "hour": 15.25,
+    "file": "1515.heic",
+    "bytes": 8437,
+    "sha256": "3b7c53d0a372bf1e332ffe7746da08cd5d75dcdd67617a317001bae14c878e24",
+    "brightness": 0.4477
+   },
+   {
+    "hour": 15.333333333333334,
+    "file": "1520.heic",
+    "bytes": 8591,
+    "sha256": "d2a09d9ffaa1cfa6c80aaba8dc61619e4cd8a6f9896da5d503a13135dcba5e7a",
+    "brightness": 0.4558
+   },
+   {
+    "hour": 15.416666666666666,
+    "file": "1525.heic",
+    "bytes": 8836,
+    "sha256": "91cd56885e8da4b96808db34d6222817b50207e09889c8e6e8b3770cdd99b838",
+    "brightness": 0.4627
+   },
+   {
+    "hour": 15.5,
+    "file": "1530.heic",
+    "bytes": 9105,
+    "sha256": "f48d54135ca0b136bde9b05c5ce8e76204eb49b2d7574bb2e2e6edd4f3286d02",
+    "brightness": 0.4687
+   },
+   {
+    "hour": 15.583333333333334,
+    "file": "1535.heic",
+    "bytes": 9397,
+    "sha256": "4abe9236079d68367c662b429f2d47b909024fceab477340972a364b726ca406",
+    "brightness": 0.4743
+   },
+   {
+    "hour": 15.666666666666666,
+    "file": "1540.heic",
+    "bytes": 9650,
+    "sha256": "8749f603257ebf7f36114cc77041f7cc975ac9205dbffa269bff5f37561fe216",
+    "brightness": 0.4784
+   },
+   {
+    "hour": 15.75,
+    "file": "1545.heic",
+    "bytes": 9945,
+    "sha256": "7440222a952dfcd83033a2b7205b205ec6466dd9ad828f42beb79e52bddce10d",
+    "brightness": 0.4829
+   },
+   {
+    "hour": 15.833333333333334,
+    "file": "1550.heic",
+    "bytes": 10255,
+    "sha256": "5a4ae6ef8459174638b1a8e1210d51d8f8a13fc03830c5c70171a56fa0a06bc1",
+    "brightness": 0.487
+   },
+   {
+    "hour": 15.916666666666666,
+    "file": "1555.heic",
+    "bytes": 10437,
+    "sha256": "3ee1e2894677bc70f754912e32389ce65f096491e317e9b122b347b2a10a8aff",
+    "brightness": 0.4896
+   },
+   {
+    "hour": 16,
+    "file": "1600.heic",
+    "bytes": 10667,
+    "sha256": "89bfbc9de9b8c4c29fab2836c2214aa6a09f300079360f1078550887b841dbae",
+    "brightness": 0.4925
+   },
+   {
+    "hour": 16.083333333333332,
+    "file": "1605.heic",
+    "bytes": 10880,
+    "sha256": "72144758c38c1113bcd9ea1093a50b58cd2d2efbfc8e2f5a4e0ac4a633eacc19",
+    "brightness": 0.495
+   },
+   {
+    "hour": 16.166666666666668,
+    "file": "1610.heic",
+    "bytes": 11036,
+    "sha256": "2a5d0d80876b710aab9d35f9018743cf38e9ac250c85cb4b9b862f485c0975c3",
+    "brightness": 0.4972
+   },
+   {
+    "hour": 16.25,
+    "file": "1615.heic",
+    "bytes": 11074,
+    "sha256": "e2feb310e7f89e3dcc9280dadadeba8d3545c59ba154db03db79859825b22add",
+    "brightness": 0.4991
+   },
+   {
+    "hour": 16.333333333333332,
+    "file": "1620.heic",
+    "bytes": 11118,
+    "sha256": "f9b58c8472d01d5e0ce89d4e91a8447ce7754831c63cadc3107583d8fc228dc8",
+    "brightness": 0.5002
+   },
+   {
+    "hour": 16.416666666666668,
+    "file": "1625.heic",
+    "bytes": 11203,
+    "sha256": "3562d644d5f2d7e495ea2de386627a0de0e9afc787c067efa7b8c47ee8e982c6",
+    "brightness": 0.5005
+   },
+   {
+    "hour": 16.5,
+    "file": "1630.heic",
+    "bytes": 11249,
+    "sha256": "c26e9a6a5d33dffd548855ad7b5aa1466b75b609ce9a8ef1ebcf5fb1830254aa",
+    "brightness": 0.501
+   },
+   {
+    "hour": 16.583333333333332,
+    "file": "1635.heic",
+    "bytes": 11151,
+    "sha256": "49d8f356d69d70643edcdb5aced482c5e291d465211ad57e922af68f6523d75b",
+    "brightness": 0.5001
+   },
+   {
+    "hour": 16.666666666666668,
+    "file": "1640.heic",
+    "bytes": 11199,
+    "sha256": "1e44dedd46142619f565162bad02a4e3fe12eac2c70822c8820db83a00f37d08",
+    "brightness": 0.4999
+   },
+   {
+    "hour": 16.75,
+    "file": "1645.heic",
+    "bytes": 11176,
+    "sha256": "1644c4c67431e52cd13ad268a2055cd8195278341870a2e03bdec33105a928b0",
+    "brightness": 0.4986
+   },
+   {
+    "hour": 16.833333333333332,
+    "file": "1650.heic",
+    "bytes": 11238,
+    "sha256": "9ff1fc01f31334b428996a14f1cfc2dcab054cdc3ff102ebcfd8af9129380f9e",
+    "brightness": 0.4977
+   },
+   {
+    "hour": 16.916666666666668,
+    "file": "1655.heic",
+    "bytes": 11285,
+    "sha256": "63be6cc82b70c4c1ac410717ed70018418c0bcd7872981f8faca53733b16b965",
+    "brightness": 0.4965
+   },
+   {
+    "hour": 17,
+    "file": "1700.heic",
+    "bytes": 11360,
+    "sha256": "26024a9f1a431907312c7021a97ec5e929ee417da1000b44be2940c21fa71c6e",
+    "brightness": 0.4953
+   },
+   {
+    "hour": 17.083333333333332,
+    "file": "1705.heic",
+    "bytes": 11364,
+    "sha256": "5abd5704e626ea31df2f727bf5902717d955ea097441acab0eba95e73905734c",
+    "brightness": 0.4937
+   },
+   {
+    "hour": 17.166666666666668,
+    "file": "1710.heic",
+    "bytes": 11389,
+    "sha256": "17d8aa36278d9dbf4bc88f0afbf417ee8e857037ec57247c44d0b7d5e052fcbc",
+    "brightness": 0.4922
+   },
+   {
+    "hour": 17.25,
+    "file": "1715.heic",
+    "bytes": 11372,
+    "sha256": "a24dd4a65d64ee46aacf5f679f370b8117e8b301ecd25566dca029ef498351bb",
+    "brightness": 0.4907
+   },
+   {
+    "hour": 17.333333333333332,
+    "file": "1720.heic",
+    "bytes": 11333,
+    "sha256": "f6cb508b3cb8fe007bf445d6acf7070fd68c8359785640e269ee949a80dcf92b",
+    "brightness": 0.4897
+   },
+   {
+    "hour": 17.416666666666668,
+    "file": "1725.heic",
+    "bytes": 11378,
+    "sha256": "1b6f05573818fe419824d7b9013ce1c241690034fa3b7ab28e577c155adb0c27",
+    "brightness": 0.4885
+   },
+   {
+    "hour": 17.5,
+    "file": "1730.heic",
+    "bytes": 11318,
+    "sha256": "987d16cd9070b60441c560f175ad62fa7bbfa39e0638023661a3fad7447fd5f7",
+    "brightness": 0.488
+   },
+   {
+    "hour": 17.583333333333332,
+    "file": "1735.heic",
+    "bytes": 11416,
+    "sha256": "48d02a78b32e39d90ebfb50e57bdd927fa21d7dae8599d93abfb017fa8acdf97",
+    "brightness": 0.4861
+   },
+   {
+    "hour": 17.666666666666668,
+    "file": "1740.heic",
+    "bytes": 11386,
+    "sha256": "2b495f0a5d551057a8265ebd0b3334861b8509dcb7cc12de75befdfb08eff7b6",
+    "brightness": 0.4845
+   },
+   {
+    "hour": 17.75,
+    "file": "1745.heic",
+    "bytes": 11355,
+    "sha256": "0e1e6609bf6a5912477b89fe52bff2a8e516b640a97fc3c4ff8c84e100f15902",
+    "brightness": 0.4828
+   },
+   {
+    "hour": 17.833333333333332,
+    "file": "1750.heic",
+    "bytes": 11333,
+    "sha256": "2c6859ffff49c8aea72bc4602a749e1360d35739db327744b525e5f3ac6f9ed7",
+    "brightness": 0.4804
+   },
+   {
+    "hour": 17.916666666666668,
+    "file": "1755.heic",
+    "bytes": 11428,
+    "sha256": "0b693937c03daef9c77e69d9e9e3ab7970fc88538bdb110c7531a98e30bed892",
+    "brightness": 0.4784
+   },
+   {
+    "hour": 18,
+    "file": "1800.heic",
+    "bytes": 11353,
+    "sha256": "de6460eeea1c9afea8af462e0056edb4245214413ce873f95c2d2276e16e0f83",
+    "brightness": 0.4755
+   },
+   {
+    "hour": 18.083333333333332,
+    "file": "1805.heic",
+    "bytes": 11208,
+    "sha256": "1b1a126fbcfacd0f5d6f7ba9b930d24125372d8391e6e6a97ddbb4abf8f4c9f5",
+    "brightness": 0.4724
+   },
+   {
+    "hour": 18.166666666666668,
+    "file": "1810.heic",
+    "bytes": 11321,
+    "sha256": "372a3202af468da7dcc0500a5dd0f482e0f0e9d47bb5867b7e4cbbd54e0acd12",
+    "brightness": 0.4694
+   },
+   {
+    "hour": 18.25,
+    "file": "1815.heic",
+    "bytes": 11386,
+    "sha256": "f834b1b758965c77256fc71c6b765734c9c9452029ba7a79e4bdab4de8c7e094",
+    "brightness": 0.4662
+   },
+   {
+    "hour": 18.333333333333332,
+    "file": "1820.heic",
+    "bytes": 11351,
+    "sha256": "39514d7526fec5b01d83902b78bad77ef789b7d2de2b410d5f5cff388ba3322b",
+    "brightness": 0.464
+   },
+   {
+    "hour": 18.416666666666668,
+    "file": "1825.heic",
+    "bytes": 11375,
+    "sha256": "ca7af78e61f779395fec7364722c9642bf286c279526bf0e1e8aed3f34d6d8e7",
+    "brightness": 0.4619
+   },
+   {
+    "hour": 18.5,
+    "file": "1830.heic",
+    "bytes": 11350,
+    "sha256": "513d7d3813781d3601ad18a023b3d678669ae14bab876c214e067774c4912e84",
+    "brightness": 0.4608
+   },
+   {
+    "hour": 18.583333333333332,
+    "file": "1835.heic",
+    "bytes": 11277,
+    "sha256": "508b26c858fd811700331dce5735e7bbd2133ec0afbfc62ef4dd148853c9bc04",
+    "brightness": 0.4591
+   },
+   {
+    "hour": 18.666666666666668,
+    "file": "1840.heic",
+    "bytes": 11296,
+    "sha256": "990429f83ae2763337a79ff2762a096b33620c034d80d8c5e78dd5d83edef12c",
+    "brightness": 0.4565
+   },
+   {
+    "hour": 18.75,
+    "file": "1845.heic",
+    "bytes": 11232,
+    "sha256": "c3685c5017bd1dd5d19705770ff042b78277b94b04c99bd1103de18832a7703c",
+    "brightness": 0.452
+   },
+   {
+    "hour": 18.833333333333332,
+    "file": "1850.heic",
+    "bytes": 10988,
+    "sha256": "a629c12c27e3d82296285771aa89daa2ee1020ec222ec36c3594b160b4df19cc",
+    "brightness": 0.4458
+   },
+   {
+    "hour": 18.916666666666668,
+    "file": "1855.heic",
+    "bytes": 10813,
+    "sha256": "995e38b6d334582ce584ba3b57f10af61fe3c14050e7945fc38be9831c500e85",
+    "brightness": 0.4378
+   },
+   {
+    "hour": 19,
+    "file": "1900.heic",
+    "bytes": 10665,
+    "sha256": "4acb2a68e9edffbe5f4fc1270f23a87ee8850227a875beec8fbff7d8ead2d8fd",
+    "brightness": 0.4287
+   },
+   {
+    "hour": 19.083333333333332,
+    "file": "1905.heic",
+    "bytes": 10372,
+    "sha256": "848b73628a8240c04942186327b2fb3b9473405da4e62f826aac21ea33d40713",
+    "brightness": 0.4186
+   },
+   {
+    "hour": 19.166666666666668,
+    "file": "1910.heic",
+    "bytes": 10027,
+    "sha256": "280de8231af1530387db460f5480f3f01c612197f75271187dc181d4380e705e",
+    "brightness": 0.4069
+   },
+   {
+    "hour": 19.25,
+    "file": "1915.heic",
+    "bytes": 9736,
+    "sha256": "f47f90028d774e0e87a9619f0529081b8469b830185e884036561233d567ebfc",
+    "brightness": 0.3954
+   },
+   {
+    "hour": 19.333333333333332,
+    "file": "1920.heic",
+    "bytes": 9390,
+    "sha256": "390add7455fbd4f20a8cc758edc8692e705e9fd96ae7338a62e8bd7299d144d4",
+    "brightness": 0.3814
+   },
+   {
+    "hour": 19.416666666666668,
+    "file": "1925.heic",
+    "bytes": 9169,
+    "sha256": "573a82e4c8237f458d37be47addd0755010c014d268c09cee3287e84a605fe27",
+    "brightness": 0.3683
+   },
+   {
+    "hour": 19.5,
+    "file": "1930.heic",
+    "bytes": 8816,
+    "sha256": "391156b4a921a5948052d0cf4cf36e784591e051d2356e30080dde9d887fbc36",
+    "brightness": 0.354
+   },
+   {
+    "hour": 19.583333333333332,
+    "file": "1935.heic",
+    "bytes": 8511,
+    "sha256": "2b77d21f8291b5975c328db029905f90479f5225241d14259f36c476b43f359c",
+    "brightness": 0.3408
+   },
+   {
+    "hour": 19.666666666666668,
+    "file": "1940.heic",
+    "bytes": 8305,
+    "sha256": "55034fcd90f31174eea1cc67e2dfec8f532ed5f9c5507b1150e900dfeb88783d",
+    "brightness": 0.3275
+   },
+   {
+    "hour": 19.75,
+    "file": "1945.heic",
+    "bytes": 7968,
+    "sha256": "880876ae082831e3697896ae2e2ae1b09af56a39a8be6edfa61bcfe4ecc3b733",
+    "brightness": 0.3158
+   },
+   {
+    "hour": 19.833333333333332,
+    "file": "1950.heic",
+    "bytes": 7716,
+    "sha256": "ba7ee1111cd5ecfa02edb32130f2133f842ceb1873191f89ffae09364c1f1993",
+    "brightness": 0.3046
+   },
+   {
+    "hour": 19.916666666666668,
+    "file": "1955.heic",
+    "bytes": 7373,
+    "sha256": "f90b4d498f5349a6ba1906f197229805ba2e3d126350622b4180ab5eecd12810",
+    "brightness": 0.2957
+   },
+   {
+    "hour": 20,
+    "file": "2000.heic",
+    "bytes": 7252,
+    "sha256": "c74289700aef0c25e0702f5c5289ad8e635b1e44b5196545f7163ded4e32eee7",
+    "brightness": 0.2877
+   },
+   {
+    "hour": 20.083333333333332,
+    "file": "2005.heic",
+    "bytes": 7199,
+    "sha256": "3b68505e1a2f54aaed0dd66ec9d3f2253e0406e60556fb75c395fbd4e8105fb3",
+    "brightness": 0.2834
+   },
+   {
+    "hour": 20.166666666666668,
+    "file": "2010.heic",
+    "bytes": 7014,
+    "sha256": "8351fb003b6790790420f2116a126ffba2a83b244bb22021525e83c5e885abdb",
+    "brightness": 0.2813
+   },
+   {
+    "hour": 20.25,
+    "file": "2015.heic",
+    "bytes": 7028,
+    "sha256": "075b8dbc4e3cb8693635f3c1f5d555314731789882c665e0de832f465794149a",
+    "brightness": 0.282
+   },
+   {
+    "hour": 20.333333333333332,
+    "file": "2020.heic",
+    "bytes": 7123,
+    "sha256": "b53e9b68349bcfe62f6a6b62296f0fb5c6e1a7cef3af75c31e048ab1d9c10eeb",
+    "brightness": 0.2827
+   },
+   {
+    "hour": 20.416666666666668,
+    "file": "2025.heic",
+    "bytes": 7169,
+    "sha256": "f3d6d4c3e6cdd049ad48764292da271cb0b3412f97ca136d3c63db5d3ca2da0e",
+    "brightness": 0.2829
+   },
+   {
+    "hour": 20.5,
+    "file": "2030.heic",
+    "bytes": 7361,
+    "sha256": "19aebf5cd4b7f50fc7eb6dfae53f1d97c5811f4b494e6480434e5be53aac10e7",
+    "brightness": 0.2827
+   },
+   {
+    "hour": 20.583333333333332,
+    "file": "2035.heic",
+    "bytes": 7525,
+    "sha256": "9956f29cc92957fde4e7a9b62e4879bffb8010fe06fcf803960151969dc126d4",
+    "brightness": 0.2831
+   },
+   {
+    "hour": 20.666666666666668,
+    "file": "2040.heic",
+    "bytes": 7512,
+    "sha256": "d2b8da1abbe1fc7e554d5b4a82ea0f75ed0e917d5637ca76bc114b92bbaf0623",
+    "brightness": 0.2839
+   },
+   {
+    "hour": 20.75,
+    "file": "2045.heic",
+    "bytes": 7653,
+    "sha256": "813f6123fc85f0e7529f72370a2dd586fa265bae560970f542b432766d515da2",
+    "brightness": 0.2836
+   },
+   {
+    "hour": 20.833333333333332,
+    "file": "2050.heic",
+    "bytes": 7665,
+    "sha256": "095ca00e9152c3bf57b7ff8953f80d74f312cc40c1246108909e803d4c8302a4",
+    "brightness": 0.2836
+   },
+   {
+    "hour": 20.916666666666668,
+    "file": "2055.heic",
+    "bytes": 7916,
+    "sha256": "835db4390d3a17bbd839e2e2162afafa15f6f10acbd30f56bc8da055992bd456",
+    "brightness": 0.285
+   },
+   {
+    "hour": 21,
+    "file": "2100.heic",
+    "bytes": 8113,
+    "sha256": "eb9e3b9c60d9e0a017507cded666be96abfb8ef96f0f8e1a78c0675f278faf5a",
+    "brightness": 0.2857
+   },
+   {
+    "hour": 21.083333333333332,
+    "file": "2105.heic",
+    "bytes": 8235,
+    "sha256": "c25dec61a1ca009a1b1ca886c9afcce9a47fca513e25a7ab0f8456b4ca552802",
+    "brightness": 0.2869
+   },
+   {
+    "hour": 21.166666666666668,
+    "file": "2110.heic",
+    "bytes": 8459,
+    "sha256": "48cb55828a26dd87bec83b3fa4428fd9dd8a3d51010b9135b135930f44755192",
+    "brightness": 0.2889
+   },
+   {
+    "hour": 21.25,
+    "file": "2115.heic",
+    "bytes": 8727,
+    "sha256": "ae78a03596071c82ece16fc25c7f80e2d11b27f8a613df03a04646feaa1ef126",
+    "brightness": 0.2907
+   },
+   {
+    "hour": 21.333333333333332,
+    "file": "2120.heic",
+    "bytes": 8883,
+    "sha256": "406e1a469881a9820da96541062b5648b2c9b517065b9d0f9ee22dd0ebdd2845",
+    "brightness": 0.2924
+   },
+   {
+    "hour": 21.416666666666668,
+    "file": "2125.heic",
+    "bytes": 9075,
+    "sha256": "dfdf74c9273ade3abef9256774c0d0c9547e69e2a6975b5c9075c2db8c8e2fd0",
+    "brightness": 0.2957
+   },
+   {
+    "hour": 21.5,
+    "file": "2130.heic",
+    "bytes": 9234,
+    "sha256": "1331ea421259fdda2ba5b35133c5fc1f55334b3f96b56ea83f1233bf70f7b522",
+    "brightness": 0.2976
+   },
+   {
+    "hour": 21.583333333333332,
+    "file": "2135.heic",
+    "bytes": 9367,
+    "sha256": "14243dd5c216391c034bbf84658e7e0391e82a1eea4688f7575f52bd63e67d7f",
+    "brightness": 0.3005
+   },
+   {
+    "hour": 21.666666666666668,
+    "file": "2140.heic",
+    "bytes": 9543,
+    "sha256": "8b0df33ec5f4b75aeae23d88bd27b102679c9c992cedf405d761303ea1adf360",
+    "brightness": 0.3024
+   },
+   {
+    "hour": 21.75,
+    "file": "2145.heic",
+    "bytes": 9658,
+    "sha256": "dd2f49c534f072cf747e56962585cfaf3875772c795dbbcc46efebbcf4a56e3e",
+    "brightness": 0.3047
+   },
+   {
+    "hour": 21.833333333333332,
+    "file": "2150.heic",
+    "bytes": 9692,
+    "sha256": "32decf42048f45d525ad520fdd1eeafdb67063b811e19b9cd9e3a7d0ae2238bf",
+    "brightness": 0.3049
+   },
+   {
+    "hour": 21.916666666666668,
+    "file": "2155.heic",
+    "bytes": 9734,
+    "sha256": "ee5fe8118747ff4eb2fc2db8951c4240ce5e6a1365f15c49483eb916a2c5f3ec",
+    "brightness": 0.3054
+   },
+   {
+    "hour": 22,
+    "file": "2200.heic",
+    "bytes": 9703,
+    "sha256": "45e0b6794059d28c34dc86a1fd031c71b584263a4da53637b81edb76a4b75029",
+    "brightness": 0.3058
+   },
+   {
+    "hour": 22.083333333333332,
+    "file": "2205.heic",
+    "bytes": 9616,
+    "sha256": "d6a947c99161afeab97b86232d4c002016f9aa38fbd7e20c3351bb287316478d",
+    "brightness": 0.3063
+   },
+   {
+    "hour": 22.166666666666668,
+    "file": "2210.heic",
+    "bytes": 9798,
+    "sha256": "232f07d293a5fe73e7edbb5a893073ce3e5253766f9aa95687e36682e72434b0",
+    "brightness": 0.3068
+   },
+   {
+    "hour": 22.25,
+    "file": "2215.heic",
+    "bytes": 9662,
+    "sha256": "9337376a4cc10b7b3d1d6da1bcad026855dcca32e2993668515374315514968b",
+    "brightness": 0.3073
+   },
+   {
+    "hour": 22.333333333333332,
+    "file": "2220.heic",
+    "bytes": 9792,
+    "sha256": "ed158512525cec49b0f3bb066eba74bcc7b60143756da0e48d5ed98d137f1c3d",
+    "brightness": 0.3079
+   },
+   {
+    "hour": 22.416666666666668,
+    "file": "2225.heic",
+    "bytes": 9874,
+    "sha256": "8379c25fc2d76791c6fba3578b7e305f4088e921c6c64f50163831ef96bca82d",
+    "brightness": 0.3084
+   },
+   {
+    "hour": 22.5,
+    "file": "2230.heic",
+    "bytes": 9799,
+    "sha256": "94e7d20e5abbc99ef08299cfbea95b21d0e5eb289fbde34f7aa9f33487eca2de",
+    "brightness": 0.3081
+   },
+   {
+    "hour": 22.583333333333332,
+    "file": "2235.heic",
+    "bytes": 9714,
+    "sha256": "c493e4416ba2d1d8ba017f448c3ea600621b0d0d7c33a9351f3fbeeee5e02503",
+    "brightness": 0.3062
+   },
+   {
+    "hour": 22.666666666666668,
+    "file": "2240.heic",
+    "bytes": 9702,
+    "sha256": "6ec0604fa830e3fdcda77116fbd73be2cbd7911f6c518ab44093b9de6d36a128",
+    "brightness": 0.3028
+   },
+   {
+    "hour": 22.75,
+    "file": "2245.heic",
+    "bytes": 9746,
+    "sha256": "275bcd0fa36c25b41ca3aa7025a599acd1d7778b450cff11aa9f156d05c59a10",
+    "brightness": 0.3005
+   },
+   {
+    "hour": 22.833333333333332,
+    "file": "2250.heic",
+    "bytes": 9780,
+    "sha256": "c668beb74cc160cbfd0f8e9898ffbeb893b80f068c0b74d0bcc3071efc5ed569",
+    "brightness": 0.2983
+   },
+   {
+    "hour": 22.916666666666668,
+    "file": "2255.heic",
+    "bytes": 9757,
+    "sha256": "d2c68fa8a7b58cae95d00260ba968d271cf9c5a22228f105b9320b55e34ef474",
+    "brightness": 0.2965
+   },
+   {
+    "hour": 23,
+    "file": "2300.heic",
+    "bytes": 9989,
+    "sha256": "fc7fe6544abe0a32ceccc61b7aa679302018e6691b8942b672053b9f4a98f734",
+    "brightness": 0.2948
+   },
+   {
+    "hour": 23.083333333333332,
+    "file": "2305.heic",
+    "bytes": 10166,
+    "sha256": "6253611f71d6922b8f110786119444d4d933ec6879e26a86e4424ae13d466e2b",
+    "brightness": 0.2937
+   },
+   {
+    "hour": 23.166666666666668,
+    "file": "2310.heic",
+    "bytes": 10353,
+    "sha256": "f5b906978fd6f3845ec5042e67a3e6a13be51525c82e97c071280987459d6f02",
+    "brightness": 0.2924
+   },
+   {
+    "hour": 23.25,
+    "file": "2315.heic",
+    "bytes": 10371,
+    "sha256": "ec13ea922cdf963bfa1eef167ddc99fa7f71c0b89d7ca6088b6fda71f72172ea",
+    "brightness": 0.2924
+   },
+   {
+    "hour": 23.333333333333332,
+    "file": "2320.heic",
+    "bytes": 10512,
+    "sha256": "95f2300b87c3df109cb5443b02e8c32329938226b9935453d2a4294cac319239",
+    "brightness": 0.2918
+   },
+   {
+    "hour": 23.416666666666668,
+    "file": "2325.heic",
+    "bytes": 10228,
+    "sha256": "859c140d2295748127648b2706af79a9a37dd04682429e534606cc8c923157d5",
+    "brightness": 0.2902
+   },
+   {
+    "hour": 23.5,
+    "file": "2330.heic",
+    "bytes": 10405,
+    "sha256": "89ba240b0e144b18680badbd0295b083f277f752d38248968c581a1523c13c01",
+    "brightness": 0.2894
+   },
+   {
+    "hour": 23.583333333333332,
+    "file": "2335.heic",
+    "bytes": 10214,
+    "sha256": "90ed4ef89dccae7b95feecb723e877549f6f45d31d1f4c84685e06a5d661f85b",
+    "brightness": 0.2874
+   },
+   {
+    "hour": 23.666666666666668,
+    "file": "2340.heic",
+    "bytes": 10299,
+    "sha256": "c9889d18c73e504b5e3542b8694b74904d04b28541ce34e239aec7fab7680025",
+    "brightness": 0.2858
+   },
+   {
+    "hour": 23.75,
+    "file": "2345.heic",
+    "bytes": 10279,
+    "sha256": "89fc37a2a28de85d2723334218201bcd78add611cd0a1fa0bfefa030f9ffe27a",
+    "brightness": 0.2848
+   },
+   {
+    "hour": 23.833333333333332,
+    "file": "2350.heic",
+    "bytes": 10400,
+    "sha256": "66a20f1beff18920eb9bf0bbb360143d26cdf2b359fb7126dfff84ecd227e5c0",
+    "brightness": 0.2827
+   },
+   {
+    "hour": 23.916666666666668,
+    "file": "2355.heic",
+    "bytes": 10298,
+    "sha256": "356f3a115d55f0b5fb61497335ef651b02880106bbaa66a10e23e678e3130242",
+    "brightness": 0.2822
+   }
+  ]
+ },
+ "mask": {
+  "file": "mask.png",
+  "sha256": "be89de6da763517f6f627bb64651e606e8dee069a3e5c78dcc56257972b6a321"
+ },
+ "iconComposer": "27.3",
+ "sources": {
+  "chrome.mjs": "da4ee0c91201691d54de437821a5d197bd2fa911e84fe697ae90796cbd70c8f8",
+  "icon.mjs": "2d876e9023ef45d08ae09083ace5e1731cd9dadc51515106dc15e51d90387163",
+  "image.mjs": "737212d556862dab6417f3e38b697f945cbac58b8c70199cdff55c176a2e8ee3",
+  "place.html": "1d57ee14c710ff77cbf4285c704b53f69eccfd84af9f036ff6efea4ba604894b",
+  "render.mjs": "039d841e9580acb07a4b904dc9b76c9b187b57e2b5c7e4e6e4eb75c7f5319249",
+  "stars.mjs": "380a962c672e27f4dcae3847f8cf5623fb2cfd4e51ebb48938ba8381443a0aa5",
+  "parafleet/art.json": "52034e3033321480d8c3905171ee3b5738e4998cf7882bfeb5606dca37df97d8",
+  "parafleet/live.mjs": "1272ee51451e21f33156c22eb2d56eb19f19d36b4153afb32aab18cace723741",
+  "parafleet/mark/inner.svg": "9a3e1b5680e42339c4258ba586cc737cc44c40a9d91f6c0b11e11ffdd53ce318",
+  "parafleet/mark/outer.svg": "5a8291aab8dd1a1e5fcbee7acd95bdc4292b76c76b5bf60411a48917ec01628b",
+  "parafleet/paint.mjs": "f62dc50f24a2eb9541386fda3c835c66456575776e1769d8988794d307c8eee0",
+  "parafleet/scenes.mjs": "aeedbaa19a3610a084a27b4752ae2c4811e2994fac1e78ca59298e63cc27c94f",
+  "parafleet/version.mjs": "732a66391443361232291498e72aeaba441bb9210cf4ba64fd93770058fc7ffe"
+ }
+}

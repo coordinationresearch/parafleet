@@ -1,0 +1,1 @@
+export { withEmojiMarker } from "./emojiMarker";

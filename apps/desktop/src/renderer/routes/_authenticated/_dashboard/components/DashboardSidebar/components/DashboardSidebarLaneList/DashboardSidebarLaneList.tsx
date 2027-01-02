@@ -3,6 +3,7 @@ import {
 	verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { Fragment, type ReactNode } from "react";
+import { FLEET_STRIP_GROUP_CLASS } from "renderer/routes/_authenticated/_dashboard/fleet/utils/sidebarLayout";
 import {
 	type SidebarLaneKey,
 	useSidebarLaneOrderStore,
@@ -28,8 +29,8 @@ interface DashboardSidebarLaneListProps {
 }
 
 /**
- * The collapsed rail has no lane chrome, so it stacks the lanes that have
- * rows with a divider between.
+ * The collapsed rail has no lane chrome, so it stacks the projects and Sessions.
+ * Fleet: its sessions are over these, in Priority and Queue.
  */
 export function DashboardSidebarLaneList({
 	isCollapsed,
@@ -62,19 +63,20 @@ export function DashboardSidebarLaneList({
 	};
 
 	if (isCollapsed) {
-		const hasRows: Record<SidebarLaneKey, boolean> = {
-			pinned: pinnedWorkspaces.length > 0 || pinnedPages.length > 0,
+		const isShown: Record<SidebarLaneKey, boolean> = {
+			pinned: false,
 			workspaces: hasProjects,
 			sessions: hasSessions,
 		};
-		return order
-			.filter((lane) => hasRows[lane])
-			.map((lane, index) => (
-				<Fragment key={lane}>
-					{index > 0 && <div className="mx-3 my-1 border-b border-border" />}
-					{lanes[lane]}
-				</Fragment>
-			));
+		const shown = order.filter((lane) => isShown[lane]);
+		if (shown.length === 0) return null;
+		return (
+			<div data-fleet-strip-group="lanes" className={FLEET_STRIP_GROUP_CLASS}>
+				{shown.map((lane) => (
+					<Fragment key={lane}>{lanes[lane]}</Fragment>
+				))}
+			</div>
+		);
 	}
 
 	const mountedLanes = order.filter(

@@ -1,6 +1,14 @@
 import type { AvailableCommand, Decision, Item } from "@superset/chat/protocol";
 import { isKnownItem } from "@superset/chat/protocol";
 import { memo } from "react";
+import { AutoAdvanceRow } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetChatView/components/FleetChatTranscript/components/AutoAdvanceRow";
+import { CompactionRow } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetChatView/components/FleetChatTranscript/components/CompactionRow";
+import { LinkCardRow } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetChatView/components/FleetChatTranscript/components/LinkCardRow";
+import { MachineMessageRow } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetChatView/components/FleetChatTranscript/components/MachineMessageRow";
+import { autoAdvance } from "renderer/routes/_authenticated/_dashboard/fleet/utils/autoAdvance";
+import { compactionOf } from "renderer/routes/_authenticated/_dashboard/fleet/utils/compactions";
+import { machineMessage } from "renderer/routes/_authenticated/_dashboard/fleet/utils/machineMessage";
+import { FLEET_LINK } from "renderer/routes/_authenticated/_dashboard/fleet/utils/sessionLinks";
 import { pluginConnectCall } from "../../../../utils/pluginConnectCall";
 import { rowKindForItem } from "../../../../utils/rowKind";
 import { isNestedTool, subagentLines } from "../../../../utils/subagentLines";
@@ -30,6 +38,8 @@ export type ItemRowProps = {
 	onRespond: (approvalId: string, decision: Decision) => void;
 	latest?: boolean | undefined;
 	pagesShownEarlier?: string | undefined;
+	isJoined?: boolean | undefined;
+	isFollowed?: boolean | undefined;
 };
 
 export const ItemRow = memo(function ItemRow({
@@ -40,12 +50,15 @@ export const ItemRow = memo(function ItemRow({
 	commands,
 	latest = false,
 	harness,
+	isFollowed,
+	isJoined,
 	item,
 	onRespond,
 	pagesShownEarlier,
 	pending,
 	text,
 }: ItemRowProps) {
+	if (item.kind === FLEET_LINK) return <LinkCardRow id={item.id} />;
 	if (rowKindForItem(item) === "unknown" || !isKnownItem(item)) {
 		return <UnknownItemRow item={item} />;
 	}
@@ -55,6 +68,8 @@ export const ItemRow = memo(function ItemRow({
 				<UserMessageRow
 					commands={commands}
 					harness={harness}
+					isFollowed={isFollowed}
+					isJoined={isJoined}
 					item={item}
 					pending={pending}
 				/>
@@ -115,7 +130,17 @@ export const ItemRow = memo(function ItemRow({
 					target={approvalTarget}
 				/>
 			);
-		case "notice":
-			return <NoticeRow item={item} />;
+		case "notice": {
+			const advance = autoAdvance(item);
+			if (advance) return <AutoAdvanceRow id={item.id} advance={advance} />;
+			const compaction = compactionOf(item);
+			if (compaction) return <CompactionRow compaction={compaction} />;
+			const message = machineMessage(item);
+			return message ? (
+				<MachineMessageRow message={message} />
+			) : (
+				<NoticeRow item={item} />
+			);
+		}
 	}
 });

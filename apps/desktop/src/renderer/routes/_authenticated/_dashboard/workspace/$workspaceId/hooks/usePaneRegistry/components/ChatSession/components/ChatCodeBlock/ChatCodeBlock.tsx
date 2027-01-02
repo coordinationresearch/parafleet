@@ -1,5 +1,6 @@
 import type { ComponentProps, ReactNode } from "react";
 import { useMemo } from "react";
+import { CardBlock } from "./components/CardBlock";
 import { HtmlPreviewBlock } from "./components/HtmlPreviewBlock";
 import { MermaidBlock } from "./components/MermaidBlock";
 import { PlainCodeBlock } from "./components/PlainCodeBlock";
@@ -11,14 +12,17 @@ type FencedCodeProps = ComponentProps<"code"> & {
 };
 
 /**
- * A fenced block in agent prose. Mermaid draws, HTML shows as a page, and
- * every other fence shows as code.
+ * A fenced block in agent prose. Mermaid draws, HTML shows as a page, a card
+ * (Fleet) joins the reply, and every other fence shows as code.
  */
 export function ChatCodeBlock({ children, className }: FencedCodeProps) {
 	const fence = useMemo(() => parseFence(fenceInfo(className)), [className]);
 	const text = useMemo(() => fenceText(children), [children]);
 	if (fence.language === "mermaid") {
 		return <MermaidBlock fence={fence} text={text} />;
+	}
+	if (fence.language === "card") {
+		return <CardBlock text={text} />;
 	}
 	if (fence.language === "html") {
 		return <HtmlPreviewBlock fence={fence} text={text} />;

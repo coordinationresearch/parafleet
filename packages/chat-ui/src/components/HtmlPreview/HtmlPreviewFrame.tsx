@@ -11,6 +11,8 @@ import {
 import { type PreviewZoom, previewScale } from "./utils/previewZoom";
 
 const DEFAULT_HEIGHT = 240;
+/** A card taller than this scrolls inside itself. */
+const INLINE_MAX_HEIGHT = 900;
 
 /**
  * A page at `src`, built with `previewDocument`, in a sandboxed frame: an
@@ -20,6 +22,7 @@ const DEFAULT_HEIGHT = 240;
 export function HtmlPreviewFrame({
 	className,
 	fill = false,
+	inline,
 	onEscape,
 	src,
 	title,
@@ -30,6 +33,8 @@ export function HtmlPreviewFrame({
 	zoom: PreviewZoom;
 	/** Take the parent's height instead of the page's own. */
 	fill?: boolean;
+	/** Fleet: a card in the chat's own colors, as tall as its content, with nothing behind it. */
+	inline?: "dark" | "light";
 	/** Escape pressed inside the page. */
 	onEscape?: () => void;
 	className?: string;
@@ -78,15 +83,18 @@ export function HtmlPreviewFrame({
 	}, []);
 
 	const scale = previewScale(zoom, box.width, page?.width || null);
-	const pageHeight = Math.min(
-		PREVIEW_MAX_HEIGHT,
-		Math.max(PREVIEW_MIN_HEIGHT, page?.height ?? DEFAULT_HEIGHT),
-	);
+	const pageHeight = inline
+		? Math.min(INLINE_MAX_HEIGHT, page?.height ?? PREVIEW_MIN_HEIGHT)
+		: Math.min(
+				PREVIEW_MAX_HEIGHT,
+				Math.max(PREVIEW_MIN_HEIGHT, page?.height ?? DEFAULT_HEIGHT),
+			);
 	const height = fill ? box.height : pageHeight * scale;
 	return (
 		<div
 			className={cn(
-				"relative w-full overflow-hidden bg-white",
+				"relative w-full overflow-hidden",
+				!inline && "bg-white",
 				fill && "h-full",
 				className,
 			)}
@@ -94,13 +102,18 @@ export function HtmlPreviewFrame({
 			style={fill ? undefined : { height }}
 		>
 			<iframe
-				className="absolute top-0 left-0 border-0 bg-white"
+				className={cn(
+					"absolute top-0 left-0 border-0",
+					inline ? "bg-transparent" : "bg-white",
+				)}
 				loading="lazy"
 				ref={frameRef}
 				referrerPolicy="no-referrer"
 				sandbox={PREVIEW_SANDBOX}
 				src={src}
 				style={{
+					// A frame whose scheme differs from its page's gets an opaque backdrop.
+					colorScheme: inline,
 					width: box.width / scale,
 					height: height / scale,
 					transform: `scale(${scale})`,

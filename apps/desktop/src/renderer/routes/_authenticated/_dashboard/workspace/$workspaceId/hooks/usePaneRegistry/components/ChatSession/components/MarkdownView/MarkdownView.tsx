@@ -2,28 +2,38 @@ import {
 	ChatMarkdown,
 	chatMarkdownFirstBlock,
 } from "@superset/chat-ui/ChatMarkdown";
+import { InlineCardPlaceholder } from "@superset/chat-ui/InlineCard";
 import { cn } from "@superset/ui/utils";
 import { memo, type ReactNode, useMemo } from "react";
 import { env } from "renderer/env.renderer";
 import { pageLinkFinder } from "../../../../utils/pageLinks";
 import { CHAT_MARKDOWN } from "../../constants";
+import { useChatPaneActions } from "../../providers/ChatPaneActionsProvider";
 import { CODE_CARD_CLASSNAME } from "../ChatCodeBlock";
 import { PageLinkCard } from "../PageLinkCard";
+import { LinkLinesBlock } from "./components/LinkLinesBlock";
+import { linkLines } from "./utils/linkLines";
 import { pageLinksByBlock } from "./utils/pageLinksByBlock";
 import { planMarkdown } from "./utils/planMarkdown";
+
+/** Fleet: a card still being written. */
+const CARD_FENCE = /^\s*(?:`{3,}|~{3,})card\b/;
 
 const findPageLinks = pageLinkFinder(env.NEXT_PUBLIC_WEB_URL);
 
 const MarkdownBlock = memo(function MarkdownBlock({
 	block,
+	complete,
 	first,
 }: {
 	block: string;
+	complete: boolean;
 	first: boolean;
 }) {
 	return (
 		<ChatMarkdown
 			className={first ? chatMarkdownFirstBlock : undefined}
+			complete={complete}
 			{...CHAT_MARKDOWN}
 		>
 			{block}
@@ -37,6 +47,7 @@ export function MarkdownView({
 	final = false,
 	findItemId,
 	pageCards = false,
+	webCards = false,
 	pagesShownEarlier = "",
 	text,
 }: {
@@ -47,11 +58,15 @@ export function MarkdownView({
 	findItemId?: string;
 	/** A page link also shows as a card, under the first settled block that has it. */
 	pageCards?: boolean;
+	/** Fleet: a web link alone on its line gives way to a card of what it points to. */
+	webCards?: boolean;
 	/** The text has stopped growing, so its last block is settled too. */
 	final?: boolean;
 	/** Space-separated slugs of the pages the turn already shows a card for. */
 	pagesShownEarlier?: string;
 }) {
+	const { workspaceId } = useChatPaneActions();
+	const showsWebCards = webCards && workspaceId !== undefined;
 	const plan = useMemo(() => planMarkdown(text), [text]);
 	const tailKey = `${plan.stable.reduce((sum, entry) => sum + entry.block.length, 0)}`;
 	const cards = useMemo(() => {
@@ -78,15 +93,29 @@ export function MarkdownView({
 			);
 		}
 	};
-	plan.stable.forEach((entry, index) => {
-		blocks.push(
-			<MarkdownBlock block={entry.block} first={index === 0} key={entry.key} />,
+	const settledBlock = (block: string, isFirst: boolean, key: string) => {
+		const parts = showsWebCards ? linkLines(block) : null;
+		return parts ? (
+			<LinkLinesBlock
+				key={key}
+				parts={parts}
+				renderText={(words, isTop) => (
+					<MarkdownBlock block={words} complete first={isFirst && isTop} />
+				)}
+			/>
+		) : (
+			<MarkdownBlock block={block} complete first={isFirst} key={key} />
 		);
+	};
+	plan.stable.forEach((entry, index) => {
+		blocks.push(settledBlock(entry.block, index === 0, entry.key));
 		pushCards(index);
 	});
 	if (plan.tail !== null) {
 		blocks.push(
-			plan.tailFenceOpen ? (
+			plan.tailFenceOpen && CARD_FENCE.test(plan.tail) ? (
+				<InlineCardPlaceholder key={`fence:${tailKey}`} />
+			) : plan.tailFenceOpen ? (
 				<pre
 					className={cn(
 						"overflow-x-auto whitespace-pre px-3 py-2 font-mono text-xs",
@@ -96,10 +125,13 @@ export function MarkdownView({
 				>
 					{plan.tail}
 				</pre>
+			) : final ? (
+				settledBlock(plan.tail, plan.stable.length === 0, tailKey)
 			) : (
 				// Keyed like the stable block it becomes, so a finished paragraph keeps its words.
 				<MarkdownBlock
 					block={plan.tail}
+					complete={false}
 					first={plan.stable.length === 0}
 					key={tailKey}
 				/>

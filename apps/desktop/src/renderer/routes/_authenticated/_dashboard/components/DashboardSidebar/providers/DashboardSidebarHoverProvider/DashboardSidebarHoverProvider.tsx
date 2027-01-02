@@ -8,6 +8,7 @@ import {
 	useState,
 	useSyncExternalStore,
 } from "react";
+import { useWorkspaceSidebarStore } from "renderer/stores/workspace-sidebar-state";
 import type { DashboardSidebarWorkspace } from "../../types";
 import {
 	isPointInsideCardCone,
@@ -15,6 +16,8 @@ import {
 } from "../../utils/isPointInsideCardCone";
 
 const OPEN_DELAY_MS = 400;
+/** Fleet: in the strip only the card says a session's name, so it opens as soon as a project's does. */
+const STRIP_OPEN_DELAY_MS = 300;
 const CLOSE_DELAY_MS = 100;
 // Cap how long we'll tolerate the pointer drifting inside the safe triangle
 // before giving up and closing anyway, in case it stalls mid-gap.
@@ -30,6 +33,8 @@ export interface DashboardSidebarHoverPayload {
 	workspace: DashboardSidebarWorkspace;
 	/** Absent when the branch can't be renamed from here (a cloud workspace). */
 	onEditBranchClick?: (branchName: string) => void;
+	/** Fleet: set for an icon in the strip, whose card says its name and this project. */
+	stripProject?: string | null;
 }
 
 interface HoverState {
@@ -65,6 +70,8 @@ interface HoverContextValue {
 	requestClose: (id: string, leavePoint?: Point) => void;
 	cancelClose: () => void;
 	forceClose: () => void;
+	/** Fleet: closes the card of a row that left the page, which would jump to the window's corner. */
+	releaseAnchor: (anchor: HTMLElement) => void;
 	setContextMenuOpen: (open: boolean) => void;
 	beginHoverCardSuppression: () => void;
 	endHoverCardSuppression: () => void;
@@ -90,6 +97,8 @@ interface HoverActionsContextValue {
 	requestClose: HoverContextValue["requestClose"];
 	cancelClose: () => void;
 	forceClose: () => void;
+	/** Fleet: closes the card of a row that left the page, which would jump to the window's corner. */
+	releaseAnchor: (anchor: HTMLElement) => void;
 	setContextMenuOpen: (open: boolean) => void;
 	beginHoverCardSuppression: () => void;
 	endHoverCardSuppression: () => void;
@@ -220,13 +229,18 @@ export function DashboardSidebarHoverProvider({
 				return;
 			}
 			clearOpenTimer();
-			openTimerRef.current = setTimeout(() => {
-				openTimerRef.current = null;
-				// Re-check at fire time: suppression may have begun (chip popover,
-				// drag start) while this open was waiting out OPEN_DELAY_MS.
-				if (suppressionCountRef.current > 0) return;
-				setState({ hoveredId: id, anchorElement: anchor, payload });
-			}, OPEN_DELAY_MS);
+			openTimerRef.current = setTimeout(
+				() => {
+					openTimerRef.current = null;
+					// Re-check at fire time: suppression may have begun (chip popover,
+					// drag start) while this open was waiting out OPEN_DELAY_MS.
+					if (suppressionCountRef.current > 0 || !anchor.isConnected) return;
+					setState({ hoveredId: id, anchorElement: anchor, payload });
+				},
+				payload.stripProject === undefined
+					? OPEN_DELAY_MS
+					: STRIP_OPEN_DELAY_MS,
+			);
 		},
 		[clearCloseTimer, clearOpenTimer, stopSafeTriangleTracking],
 	);
@@ -358,13 +372,36 @@ export function DashboardSidebarHoverProvider({
 		stopSafeTriangleTracking,
 	]);
 
+	// Fleet: dragging the sidebar's edge takes the pointer over its rows, and a
+	// hidden sidebar's rows never see the pointer leave, so neither keeps a card.
+	const isResizing = useWorkspaceSidebarStore((state) => state.isResizing);
+	const isHidden = useWorkspaceSidebarStore(
+		(state) => state.isCollapsed() && state.narrowAs === "hidden",
+	);
+	useEffect(() => {
+		if (isResizing || isHidden) forceClose();
+	}, [isResizing, isHidden, forceClose]);
+	useEffect(() => {
+		if (!isResizing) return;
+		beginHoverCardSuppression();
+		return endHoverCardSuppression;
+	}, [isResizing, beginHoverCardSuppression, endHoverCardSuppression]);
+
+	const releaseAnchor = useCallback(
+		(anchor: HTMLElement) => {
+			if (stateRef.current.anchorElement === anchor) forceClose();
+		},
+		[forceClose],
+	);
+
 	const syncIfHovered = useCallback<HoverContextValue["syncIfHovered"]>(
 		(id, payload) => {
 			setState((prev) => {
 				if (prev.hoveredId !== id) return prev;
 				if (
 					prev.payload?.workspace === payload.workspace &&
-					prev.payload.onEditBranchClick === payload.onEditBranchClick
+					prev.payload.onEditBranchClick === payload.onEditBranchClick &&
+					prev.payload.stripProject === payload.stripProject
 				) {
 					return prev;
 				}
@@ -400,6 +437,7 @@ export function DashboardSidebarHoverProvider({
 			requestClose,
 			cancelClose,
 			forceClose,
+			releaseAnchor,
 			setContextMenuOpen,
 			beginHoverCardSuppression,
 			endHoverCardSuppression,
@@ -416,6 +454,7 @@ export function DashboardSidebarHoverProvider({
 			requestClose,
 			cancelClose,
 			forceClose,
+			releaseAnchor,
 			beginHoverCardSuppression,
 			endHoverCardSuppression,
 			syncIfHovered,
@@ -431,6 +470,7 @@ export function DashboardSidebarHoverProvider({
 			requestClose,
 			cancelClose,
 			forceClose,
+			releaseAnchor,
 			setContextMenuOpen,
 			beginHoverCardSuppression,
 			endHoverCardSuppression,
@@ -444,6 +484,7 @@ export function DashboardSidebarHoverProvider({
 			requestClose,
 			cancelClose,
 			forceClose,
+			releaseAnchor,
 			beginHoverCardSuppression,
 			endHoverCardSuppression,
 			syncIfHovered,

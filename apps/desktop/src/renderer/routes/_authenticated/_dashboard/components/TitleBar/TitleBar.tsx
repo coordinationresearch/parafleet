@@ -1,25 +1,40 @@
+import { HEADER_PILL_BUTTONS_CLASS } from "@superset/ui/lib/header-pill";
 import { cn } from "@superset/ui/utils";
-import { useEffect, useRef } from "react";
+import { type CSSProperties, useEffect, useLayoutEffect, useRef } from "react";
 import { ZoomStable } from "renderer/components/ZoomStable";
 import { useZoomFactor } from "renderer/hooks/useZoomFactor";
 import { electronTrpc } from "renderer/lib/electron-trpc";
 import { electronTrpcClient } from "renderer/lib/trpc-client";
+import { FleetBrand } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetBrand";
+import { FleetGridButton } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetGridButton";
+import { FleetMenu } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetMenu";
+import { FleetRelaunchButton } from "renderer/routes/_authenticated/_dashboard/fleet/components/FleetRelaunchButton";
+import { useFleetGlass } from "renderer/routes/_authenticated/_dashboard/fleet/hooks/useFleetGlass";
+import { useFleetRows } from "renderer/routes/_authenticated/_dashboard/fleet/hooks/useFleetRows";
+import {
+	FLEET_SCREEN_CLASS,
+	FLEET_SIDEBAR_HEAD_CLASS,
+	FLEET_STRIP_CORNER_CLASS,
+	FLEET_STRIP_HEAD_CLASS,
+} from "renderer/routes/_authenticated/_dashboard/fleet/utils/flatShell";
 import {
 	setTitleBarOverlayColor,
 	useResolvedTheme,
 } from "renderer/stores/theme";
 import { useWorkspaceSidebarStore } from "renderer/stores/workspace-sidebar-state";
 import { TITLE_BAR_OVERLAY_HEIGHT } from "shared/constants";
+import {
+	FLEET_SIDE_TITLE_BAR_HEIGHT,
+	FLEET_TITLE_BAR_HEIGHT,
+} from "shared/fleet-title-bar";
 import { toHex } from "shared/themes/utils";
 import {
 	useTitleBarSideWidth,
 	useTitleBarSlots,
 } from "../../providers/TitleBarSlotsProvider";
 import { AppMenuButton } from "../AppMenuButton";
-import { NavigationControls } from "../NavigationControls";
 import { NAVIGATION_RAIL_WIDTH } from "../NavigationRail";
 import { OfflineBadge } from "../OfflineBadge";
-import { PortsDropdown } from "../PortsDropdown";
 import { SidebarToggle } from "../SidebarToggle";
 import {
 	WINDOW_CONTROLS_INSET_WIDTH,
@@ -30,23 +45,32 @@ import { UpdateButton } from "./components/UpdateButton";
 import { WorkspaceSwitcherButton } from "./components/WorkspaceSwitcherButton";
 import { shellFrameColor } from "./utils/shellFrameColor";
 
-/** macOS draws the window buttons in the first 80 physical pixels, whatever the page zoom. */
-const TRAFFIC_LIGHTS_WIDTH = 80;
-const ROW_HEIGHT = 44;
-/** Shorter than the 8px gaps above and below the row's controls, so it covers none of them. */
-const EDGE_DRAG_HEIGHT = 6;
+const ROW_HEIGHT = FLEET_TITLE_BAR_HEIGHT;
+const SIDE_ROW_HEIGHT = FLEET_SIDE_TITLE_BAR_HEIGHT;
+/** The 3px gaps above and below the row's 28px controls, so it covers none of them. */
+const EDGE_DRAG_HEIGHT = 3;
 
 /**
- * The window's top row: window controls and history, then the open screen's
- * tab bar above the content card, with the right pane's tab bar above the
- * right pane.
+ * The window's top row: the sidebar's own top, then the open screen's tab bar
+ * above the content card, with the right pane's tab bar above the right pane.
+ * Each part has the ground of what is under it and no line between, so the row
+ * reads as their top edge.
+ * Over a workspace the row has no ground at all:
+ * its content runs to the window's top behind the bars' pills.
  *
  * On macOS the row keeps a constant physical height under page zoom, so its
  * controls stay in line with the fixed window buttons; the tab slots
  * counter-zoom their content to match.
  */
 export function TitleBar() {
-	const { setMain, setSide, mainClaims, contentCard } = useTitleBarSlots();
+	const {
+		setMain,
+		setSide,
+		mainClaims,
+		contentCard,
+		isOverContent,
+		setRowHeights,
+	} = useTitleBarSlots();
 	const leadingRef = useRef<HTMLDivElement>(null);
 	const sideWidth = useTitleBarSideWidth();
 	const { data: platform } = electronTrpc.window.getPlatform.useQuery();
@@ -55,7 +79,12 @@ export function TitleBar() {
 	const isListPanelCollapsed = useWorkspaceSidebarStore((state) =>
 		state.isCollapsed(),
 	);
+	const isStrip = useWorkspaceSidebarStore(
+		(state) => state.isCollapsed() && state.narrowAs === "strip",
+	);
 	const theme = useResolvedTheme();
+	useFleetGlass();
+	useFleetRows();
 
 	// The Windows/Linux window controls are painted by the window, so they take
 	// this row's colour and height only while the row is on screen.
@@ -94,6 +123,22 @@ export function TitleBar() {
 			leading.style.width = "";
 		};
 	}, [contentCard]);
+	const scale = isMac ? zoomFactor : 1;
+	const rowHeight = `${ROW_HEIGHT / scale}px`;
+	const sideRowHeight = `${SIDE_ROW_HEIGHT / scale}px`;
+	const sideDrop = isOverContent
+		? `${(SIDE_ROW_HEIGHT - ROW_HEIGHT) / scale}px`
+		: "0px";
+	useLayoutEffect(
+		() => setRowHeights({ row: rowHeight, side: sideRowHeight }),
+		[rowHeight, sideRowHeight, setRowHeights],
+	);
+	const ground = isOverContent ? undefined : FLEET_SCREEN_CLASS;
+	// Instead of the screen's, never over it: at Max translucency two veils show as one darker.
+	const stripGround = isOverContent
+		? FLEET_STRIP_CORNER_CLASS
+		: FLEET_STRIP_HEAD_CLASS;
+	const narrowGround = isStrip ? stripGround : ground;
 	const slotStyle = isMac
 		? {
 				zoom: 1 / zoomFactor,
@@ -102,16 +147,24 @@ export function TitleBar() {
 
 	return (
 		<div
-			className="relative h-11 shrink-0"
-			style={isMac ? { height: `${ROW_HEIGHT / zoomFactor}px` } : undefined}
+			className={cn("relative h-[34px] shrink-0", isOverContent && "z-30")}
+			style={{ height: rowHeight, "--side-drop": sideDrop } as CSSProperties}
 		>
-			<div className="hide-scrollbar flex h-full items-stretch overflow-x-auto [--header-tab-selected:var(--shell-tab-selected)]">
-				<div ref={leadingRef} className="flex min-w-min items-stretch">
+			{/* The side part hangs below the row, and only it takes the pointer there. */}
+			<div className="hide-scrollbar pointer-events-none flex h-[calc(100%+var(--side-drop))] items-stretch overflow-x-auto pb-(--side-drop) *:pointer-events-auto [--header-tab-selected:var(--fill-selected)] [&:has([data-pane-area=center][inert])_[data-title-side]]:border-l-0">
+				<div
+					ref={leadingRef}
+					className={cn(
+						"flex min-w-min items-stretch",
+						isListPanelCollapsed ? narrowGround : FLEET_SIDEBAR_HEAD_CLASS,
+					)}
+				>
 					{isMac ? (
-						<div
-							className="drag h-full shrink-0"
-							style={{ width: TRAFFIC_LIGHTS_WIDTH / zoomFactor }}
-						/>
+						<div className="drag flex shrink-0 items-center">
+							<ZoomStable enabled>
+								<FleetBrand isPill={isListPanelCollapsed && isOverContent} />
+							</ZoomStable>
+						</div>
 					) : (
 						<>
 							<div
@@ -126,35 +179,50 @@ export function TitleBar() {
 							</div>
 						</>
 					)}
+					<div className="drag h-full min-w-1 flex-1" />
 					<div className="flex shrink-0 items-center">
-						<ZoomStable enabled={isMac} className="flex items-center gap-0.5">
-							<NavigationControls />
-							<SidebarToggle />
+						<ZoomStable
+							enabled={isMac}
+							className={cn(
+								"flex items-center gap-0.5",
+								isListPanelCollapsed && isOverContent
+									? HEADER_PILL_BUTTONS_CLASS
+									: "pr-[3px]",
+							)}
+						>
+							{!isMac && <SidebarToggle />}
+							<FleetRelaunchButton />
+							<FleetMenu hasView={!isListPanelCollapsed} />
+							{isListPanelCollapsed && <FleetGridButton />}
 							{isListPanelCollapsed && <WorkspaceSwitcherButton />}
 							{isListPanelCollapsed && <NewWorkspaceButton />}
-							<PortsDropdown align="start" />
 							<OfflineBadge />
 							<UpdateButton />
 						</ZoomStable>
 					</div>
-					<div className="drag h-full min-w-1 flex-1" />
 				</div>
 				<div
 					className={cn(
 						"flex min-w-0 flex-1 overflow-hidden",
+						ground,
 						mainClaims === 0 && "hidden",
 					)}
 				>
 					<div
 						ref={setMain}
-						className="flex h-full min-w-0 flex-1"
+						className="@container/fleet-bar flex h-full min-w-0 flex-1"
 						style={slotStyle}
 					/>
 				</div>
-				{mainClaims === 0 && <div className="drag h-full min-w-0 flex-1" />}
+				{mainClaims === 0 && (
+					<div className={cn("drag h-full min-w-0 flex-1", ground)} />
+				)}
 				<div
+					data-title-side=""
 					className={cn(
-						"flex min-w-0 overflow-hidden",
+						"-mb-(--side-drop) flex min-w-0 overflow-hidden",
+						ground,
+						!isOverContent && "border-border border-l",
 						sideWidth === null && "hidden",
 					)}
 					style={
@@ -176,11 +244,14 @@ export function TitleBar() {
 			{/* After the row, so they win over the no-drag controls they cross. */}
 			<div
 				className="drag absolute inset-x-0 top-0 z-10"
-				style={{ height: EDGE_DRAG_HEIGHT / (isMac ? zoomFactor : 1) }}
+				style={{ height: EDGE_DRAG_HEIGHT / scale }}
 			/>
 			<div
-				className="drag absolute inset-x-0 bottom-0 z-10"
-				style={{ height: EDGE_DRAG_HEIGHT / (isMac ? zoomFactor : 1) }}
+				className="drag absolute bottom-0 left-0 z-10"
+				style={{
+					height: EDGE_DRAG_HEIGHT / scale,
+					right: isOverContent ? (sideWidth ?? 0) : 0,
+				}}
 			/>
 		</div>
 	);
